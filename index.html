@@ -2,2162 +2,442 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MAMA Care (SRH) - แม่รู้ทัน เลือกกิน ลูกแข็งแรง</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Prompt & Sarabun -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
-                        body: ['Sarabun', 'Prompt', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FFFDF9',
-                        pastelPink: '#FCE4EC',
-                        deepPink: '#C2185B',
-                        pastelMint: '#E0F2F1',
-                        deepMint: '#00695C',
-                        pastelYellow: '#FFFDE7',
-                        deepAmber: '#F57F17',
-                        pastelBlue: '#E3F2FD',
-                        deepBlue: '#1565C0',
-                    }
-                }
-            }
-        }
-    </script>
-
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Prompt', sans-serif;
-            background-color: #EEF2F6;
-            color: #2D3748;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Mobile-first container for Mama LIFF view, expands smoothly for Admin View */
-        .liff-container {
-            max-width: 500px;
-            margin: 0 auto;
-            min-height: 100vh;
-            background-color: #FFFDF9;
-            box-shadow: 0 12px 35px rgba(194, 24, 91, 0.08);
-            position: relative;
-            padding-bottom: 94px;
-            transition: max-width 0.3s ease;
-        }
-        .liff-container.admin-mode {
-            max-width: 1120px;
-            padding-bottom: 32px;
-            background-color: #F8FAFC;
-        }
-        .nav-pill-active {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
-            border-width: 2px;
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-panel {
-            animation: slideUp 0.25s ease-out forwards;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #F48FB1;
-            border-radius: 9999px;
-        }
+        body { font-family: 'Prompt', sans-serif; background-color: #FFFDF9; color: #333333; -webkit-tap-highlight-color: transparent; }
+        .tab-content { display: none; animation: fadeIn 0.25s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-<div id="appRoot" class="liff-container flex flex-col">
-
-    <!-- ===================================================================== -->
-    <!-- TOP CO-BRANDING HEADER & ROLE SWITCHER                                -->
-    <!-- ===================================================================== -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pink-100 px-4 py-2.5 shadow-xs">
-        <div class="flex items-center justify-between gap-2">
-            <!-- Co-Branding Logos & Title -->
-            <div class="flex items-center gap-2.5">
-                <div class="flex -space-x-2 shrink-0">
-                    <!-- Surin Hospital Emblem -->
-                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex flex-col items-center justify-center border-2 border-white shadow-xs" title="โรงพยาบาลสุรินทร์">
-                        <i class="fa-solid fa-hospital text-xs"></i>
-                        <span class="text-[7px] font-bold leading-none mt-0.5">SRH</span>
-                    </div>
-                    <!-- NRRU Emblem -->
-                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-600 to-rose-700 text-white flex flex-col items-center justify-center border-2 border-white shadow-xs" title="มหาวิทยาลัยราชภัฏนครราชสีมา">
-                        <i class="fa-solid fa-graduation-cap text-xs"></i>
-                        <span class="text-[7px] font-bold leading-none mt-0.5">NRRU</span>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex items-center gap-1.5">
-                        <h1 class="text-sm sm:text-base font-bold text-deepPink leading-tight">MAMA Care (SRH)</h1>
-                        <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-pink-50 text-deepPink font-medium border border-pink-200">LINE LIFF</span>
-                    </div>
-                    <p class="text-[11px] text-gray-600 font-medium">แม่รู้ทัน เลือกกิน ลูกแข็งแรง <span class="text-gray-400">| รพ.สุรินทร์ × มรภ.นม.</span></p>
-                </div>
-            </div>
-
-            <!-- Action Controls: Reset & Role Toggle -->
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openResetModal()" class="p-2 rounded-full text-gray-400 hover:text-rose-600 hover:bg-rose-50 transition text-xs" title="รีเซ็ตข้อมูลตัวอย่าง">
-                    <i class="fa-solid fa-rotate-right"></i>
-                </button>
-                <button id="roleSwitchBtn" onclick="toggleAppMode()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-pink-50 to-teal-50 text-deepPink border border-pink-200 hover:shadow-xs transition flex items-center gap-1.5">
-                    <i id="roleSwitchIcon" class="fa-solid fa-user-nurse text-deepMint"></i>
-                    <span id="roleSwitchLabel">มุมมองพยาบาล</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- ===================================================================== -->
-    <!-- MAMA VIEW (LINE LIFF MOBILE INTERFACE)                                -->
-    <!-- ===================================================================== -->
-    <main id="mamaMainView" class="flex-1 p-4 space-y-4">
-
-        <!-- 1. REAL-TIME MATERNAL SUMMARY CARD (RICH DASHBOARD) -->
-        <section class="bg-gradient-to-br from-[#FCE4EC] via-[#FFFDF9] to-[#E0F2F1] rounded-3xl p-4 border border-pink-200/80 shadow-sm space-y-3">
-            <!-- Top Row: Mother Info & Gamification Score -->
-            <div class="flex items-start justify-between gap-2">
-                <div>
-                    <div class="flex items-center gap-1.5 mb-1">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 text-deepPink border border-pink-200">
-                            <i class="fa-brands fa-line text-emerald-500 mr-1"></i>สมุดสุขภาพดิจิทัล
-                        </span>
-                        <span id="cardBmiBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-600 text-white">
-                            BMI 20.8 • ปกติ
-                        </span>
-                    </div>
-                    <h2 id="cardMotherName" class="text-base font-bold text-gray-800">คุณแม่สมหญิง ใจดี</h2>
-                    <p class="text-[11px] text-gray-500" id="cardGpalSummary">ประวัติครรภ์: G1 P0 A0 L0 • อายุ 27 ปี</p>
-                </div>
-
-                <!-- Intention Score Card -->
-                <div class="bg-white/95 px-3 py-2 rounded-2xl border border-amber-200 text-right shadow-2xs shrink-0">
-                    <div class="text-[10px] text-gray-500 font-medium">คะแนนความตั้งใจ</div>
-                    <div class="text-base font-bold text-deepAmber flex items-center justify-end gap-1">
-                        <i class="fa-solid fa-star text-amber-400 text-sm"></i>
-                        <span id="cardTotalPoints">145</span>
-                    </div>
-                    <div class="text-[9px] text-amber-700 font-medium" id="cardRankTitle">คุณแม่มือโปร 🌟</div>
-                </div>
-            </div>
-
-            <!-- 3-Column Core Obstetric Metrics -->
-            <div class="grid grid-cols-3 gap-2 bg-white/90 rounded-2xl p-2.5 text-center border border-pink-100 shadow-2xs">
-                <div>
-                    <div class="text-[10px] text-gray-500">อายุครรภ์ปัจจุบัน</div>
-                    <div id="cardGA" class="text-sm font-bold text-deepPink mt-0.5">28 สัปดาห์ 3 วัน</div>
-                    <div id="cardTrimester" class="text-[9px] text-pink-600 font-medium">ไตรมาสที่ 3</div>
-                </div>
-                <div class="border-x border-pink-100 px-1">
-                    <div class="text-[10px] text-gray-500">กำหนดคลอด (EDC)</div>
-                    <div id="cardEDC" class="text-xs font-bold text-gray-800 mt-1">28 ก.พ. 2570</div>
-                    <div id="cardDaysLeft" class="text-[9px] text-gray-500 mt-0.5">อีก 82 วัน</div>
-                </div>
-                <div>
-                    <div class="text-[10px] text-gray-500">น้ำหนักเพิ่มสะสม</div>
-                    <div id="cardWeightGain" class="text-sm font-bold text-deepMint mt-0.5">+7.5 กก.</div>
-                    <div id="cardIomTargetShort" class="text-[9px] text-teal-700 font-medium">เป้า 11.5–16 กก.</div>
-                </div>
-            </div>
-
-            <!-- Dynamic Weekly Fetal Development & Nutrition Spotlight -->
-            <div class="bg-white/95 rounded-2xl p-3 border border-teal-100 space-y-2 text-xs">
-                <div class="flex items-start gap-2.5">
-                    <div class="w-6 h-6 rounded-xl bg-pink-100 text-deepPink flex items-center justify-center shrink-0 mt-0.5">
-                        <i class="fa-solid fa-baby text-xs"></i>
-                    </div>
-                    <div>
-                        <span class="font-bold text-deepPink">พัฒนาการลูกน้อยสัปดาห์นี้: </span>
-                        <span id="cardFetalMilestone" class="text-gray-700 font-body">ลูกเริ่มสะสมชั้นไขมันใต้ผิวหนังและสร้างกล้ามเนื้ออย่างรวดเร็ว ต้องการพลังงานและโปรตีนคุณภาพสูง</span>
-                    </div>
-                </div>
-                <div class="flex items-start gap-2.5 pt-2 border-t border-gray-100">
-                    <div class="w-6 h-6 rounded-xl bg-teal-100 text-deepMint flex items-center justify-center shrink-0 mt-0.5">
-                        <i class="fa-solid fa-bowl-food text-xs"></i>
-                    </div>
-                    <div>
-                        <span class="font-bold text-deepMint">โฟกัสโภชนาการสัปดาห์นี้: </span>
-                        <span id="cardNutritionFocus" class="text-gray-700 font-body">เน้นไข่ต้มวันละ 1–2 ฟอง เนื้อปลา/หมูไม่ติดมัน ตับสัปดาห์ละ 1–2 ครั้ง ผักใบเขียว และนมจืดวันละ 2–3 แก้ว</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Status Bar: Next ANC & LBW Risk Badge -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-                <div class="flex items-center gap-1.5 text-gray-700">
-                    <i class="fa-regular fa-calendar-check text-deepPink"></i>
-                    <span>นัดฝากครรภ์: <strong id="cardNextAppt" class="text-gray-900">18 ธ.ค. 2569 (08:30 น.)</strong></span>
-                </div>
-                <span id="cardLbwStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                    ✅ การเติบโตปกติ (เสี่ยง LBW ต่ำ)
-                </span>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- TAB 1: MAMACHECK (การตั้งครรภ์ของฉัน & แบบประเมินความเชื่อ HBM)   -->
-        <!-- ================================================================= -->
-        <section id="panel-mamacheck" class="tab-panel space-y-4 animate-panel">
-            <!-- ANC Appointment Reminder Banner -->
-            <div class="bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-3">
-                <div class="space-y-0.5">
-                    <div class="text-[10px] uppercase tracking-wider text-pink-100 font-semibold">แจ้งเตือนนัดฝากครรภ์ (ANC รพ.สุรินทร์)</div>
-                    <div class="text-xs font-bold" id="bannerApptText">วันศุกร์ที่ 18 ธ.ค. 2569 เวลา 08:30 น.</div>
-                    <div class="text-[10px] text-pink-100" id="bannerApptPrep">เตรียมสมุดสีชมพู + บัตรประชาชน (งดอาหารหลังเที่ยงคืนหากมีเจาะเลือด)</div>
-                </div>
-                <button id="confirmApptBtn" onclick="confirmAncAppointment()" class="px-3 py-2 rounded-xl bg-white text-deepPink text-xs font-bold shadow-xs hover:bg-pink-50 transition shrink-0">
-                    ยืนยันไปตามนัด<br><span class="text-[10px] text-amber-600">+20 คะแนน</span>
-                </button>
-            </div>
-
-            <!-- Clinical Profile & Registration Form -->
-            <div class="bg-white rounded-2xl p-4 border border-pink-100 shadow-xs space-y-3">
-                <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-                    <h3 class="text-sm font-bold text-deepPink flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-lg bg-pastelPink text-deepPink flex items-center justify-center text-xs font-bold">1</span>
-                        ข้อมูลการตั้งครรภ์ & คำนวณเกณฑ์ (MamaCheck)
-                    </h3>
-                    <span id="formBmiPreview" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-pink-50 text-deepPink">BMI: 20.8</span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="col-span-2">
-                        <label class="block text-gray-600 font-medium mb-1">ชื่อ-นามสกุล คุณแม่</label>
-                        <input type="text" id="formName" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:border-pink-400">
-                    </div>
-
-                    <div>
-                        <label class="block text-gray-600 font-medium mb-1">อายุ (ปี)</label>
-                        <input type="number" id="formAge" min="14" max="55" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:border-pink-400">
-                    </div>
-
-                    <div>
-                        <label class="block text-gray-600 font-medium mb-1">เบอร์โทรศัพท์ติดต่อ</label>
-                        <input type="tel" id="formPhone" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:border-pink-400">
-                    </div>
-
-                    <div>
-                        <label class="block text-gray-600 font-medium mb-1">น้ำหนักก่อนตั้งครรภ์ (กก.)</label>
-                        <input type="number" step="0.1" id="formPreWeight" oninput="previewClinicalForm()" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:border-pink-400">
-                    </div>
-
-                    <div>
-                        <label class="block text-gray-600 font-medium mb-1">ส่วนสูง (ซม.)</label>
-                        <input type="number" id="formHeight" oninput="previewClinicalForm()" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:border-pink-400">
-                    </div>
-
-                    <!-- Live IOM Recommendation Callout -->
-                    <div class="col-span-2 bg-pink-50/70 rounded-xl p-2.5 border border-pink-100 flex items-center justify-between text-[11px]">
-                        <span class="text-gray-700 font-medium">เกณฑ์น้ำหนักเพิ่มตลอดการตั้งครรภ์ (IOM):</span>
-                        <strong id="formIomPreview" class="text-deepPink">11.5 – 16.0 กก. (0.42 กก./สัปดาห์)</strong>
-                    </div>
-
-                    <div>
-                        <label class="block text-gray-600 font-medium mb-1">ประจำเดือนครั้งสุดท้าย (LMP)</label>
-                        <input type="date" id="formLMP" onchange="previewClinicalForm()" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:border-pink-400">
-                    </div>
-
-                    <div>
-                        <label class="block text-gray-600 font-medium mb-1">วันนัดฝากครรภ์ถัดไป</label>
-                        <input type="date" id="formNextAppt" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:border-pink-400">
-                    </div>
-
-                    <div>
-                        <label class="block text-gray-600 font-medium mb-1">เวลานัดตรวจ</label>
-                        <input type="time" id="formApptTime" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:border-pink-400">
-                    </div>
-
-                    <div>
-                        <label class="block text-gray-600 font-medium mb-1">คลินิก / ห้องตรวจ</label>
-                        <input type="text" id="formClinic" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:border-pink-400">
-                    </div>
-                </div>
-
-                <!-- GPAL Grid -->
-                <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                    <label class="block text-[11px] font-semibold text-gray-600 mb-1.5">ประวัติการตั้งครรภ์ (GPAL)</label>
-                    <div class="grid grid-cols-4 gap-2 text-center text-xs">
-                        <div>
-                            <span class="text-[10px] text-gray-500 block mb-0.5">G (ครรภ์ที่)</span>
-                            <input type="number" id="formG" min="1" class="w-full text-center rounded-lg border border-gray-200 py-1.5 bg-white font-semibold">
-                        </div>
-                        <div>
-                            <span class="text-[10px] text-gray-500 block mb-0.5">P (คลอดครบ)</span>
-                            <input type="number" id="formP" min="0" class="w-full text-center rounded-lg border border-gray-200 py-1.5 bg-white font-semibold">
-                        </div>
-                        <div>
-                            <span class="text-[10px] text-gray-500 block mb-0.5">A (แท้ง)</span>
-                            <input type="number" id="formA" min="0" class="w-full text-center rounded-lg border border-gray-200 py-1.5 bg-white font-semibold">
-                        </div>
-                        <div>
-                            <span class="text-[10px] text-gray-500 block mb-0.5">L (มีชีวิต)</span>
-                            <input type="number" id="formL" min="0" class="w-full text-center rounded-lg border border-gray-200 py-1.5 bg-white font-semibold">
-                        </div>
-                    </div>
-                </div>
-
-                <button onclick="saveClinicalProfile()" class="w-full py-2.5 rounded-xl bg-deepPink hover:bg-pink-800 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูลการตั้งครรภ์ (+15 คะแนน)
-                </button>
-            </div>
-
-            <!-- Interactive Assessment of Health Beliefs (HBM 8 Items) -->
-            <div class="bg-white rounded-2xl p-4 border border-purple-100 shadow-xs space-y-3">
-                <div class="flex items-start justify-between gap-2 border-b border-gray-100 pb-2">
-                    <div>
-                        <h3 class="text-sm font-bold text-purple-900 flex items-center gap-2">
-                            <i class="fa-solid fa-brain text-purple-600"></i>
-                            แบบประเมินความเชื่อด้านสุขภาพและอาหาร (HBM)
-                        </h3>
-                        <p class="text-[11px] text-gray-500 mt-0.5">ตอบครบทั้ง 8 ข้อ เพื่อประเมินการรับรู้ความเสี่ยงและรับโบนัส <strong>+50 คะแนน</strong></p>
-                    </div>
-                    <span id="hbmScorePill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 shrink-0">
-                        0/8 ข้อ
-                    </span>
-                </div>
-
-                <!-- HBM Progress Bar -->
-                <div class="w-full bg-purple-100 rounded-full h-2 overflow-hidden">
-                    <div id="hbmProgressBar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
-                </div>
-
-                <div id="hbmQuestionsList" class="space-y-3">
-                    <!-- Rendered dynamically via JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- TAB 2: MAMAKIN (วันนี้กินอะไรดี - MINDFUL EATING & ISAN RECIPES)   -->
-        <!-- ================================================================= -->
-        <section id="panel-mamakin" class="tab-panel hidden space-y-4 animate-panel">
-            <!-- Daily Mindful Eating Logger Card -->
-            <div class="bg-white rounded-2xl p-4 border border-teal-100 shadow-xs space-y-3.5">
-                <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-                    <h3 class="text-sm font-bold text-deepMint flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-lg bg-pastelMint text-deepMint flex items-center justify-center text-xs font-bold">2</span>
-                        บันทึกการกินอย่างมีสติ (Mindful Eating)
-                    </h3>
-                    <input type="date" id="mealLogDate" onchange="renderMealDashboard()" class="text-[11px] border border-teal-200 rounded-lg px-2 py-1 text-teal-900 bg-teal-50/50 focus:outline-none">
-                </div>
-
-                <!-- Meal Slot Tabs -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">1. เลือกมื้ออาหาร:</label>
-                    <div class="grid grid-cols-4 gap-1.5 text-xs">
-                        <button type="button" onclick="selectMealSlot('มื้อเช้า', this)" class="meal-slot-btn py-2 rounded-xl bg-deepMint text-white font-bold shadow-2xs transition">🌅 เช้า</button>
-                        <button type="button" onclick="selectMealSlot('มื้อกลางวัน', this)" class="meal-slot-btn py-2 rounded-xl bg-gray-100 text-gray-600 font-medium transition">☀️ กลางวัน</button>
-                        <button type="button" onclick="selectMealSlot('มื้อเย็น', this)" class="meal-slot-btn py-2 rounded-xl bg-gray-100 text-gray-600 font-medium transition">🌙 เย็น</button>
-                        <button type="button" onclick="selectMealSlot('อาหารว่าง', this)" class="meal-slot-btn py-2 rounded-xl bg-gray-100 text-gray-600 font-medium transition">🥛 ว่าง</button>
-                    </div>
-                </div>
-
-                <!-- 5 Food Groups Interactive Selector -->
-                <div>
-                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">2. แตะเลือกหมวดอาหารที่ทานในมื้อนี้ (เลือกได้หลายหมู่):</label>
-                    <div class="grid grid-cols-2 gap-2 text-xs" id="foodGroupSelector">
-                        <button type="button" data-group="carb" onclick="toggleFoodGroupSelection('carb', this)" class="fg-card flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 bg-gray-50 text-left transition">
-                            <span class="text-xl">🍚</span>
-                            <div>
-                                <div class="font-bold text-gray-800">ข้าว / แป้ง</div>
-                                <div class="text-[10px] text-gray-500">ข้าวสวย ข้าวเหนียว ก๋วยเตี๋ยว</div>
-                            </div>
-                        </button>
-
-                        <button type="button" data-group="protein" onclick="toggleFoodGroupSelection('protein', this)" class="fg-card flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 bg-gray-50 text-left transition">
-                            <span class="text-xl">🥚</span>
-                            <div>
-                                <div class="font-bold text-gray-800">เนื้อสัตว์ / ไข่ / ตับ</div>
-                                <div class="text-[10px] text-gray-500">ไข่ต้ม ปลา หมู ไก่ เต้าหู้</div>
-                            </div>
-                        </button>
-
-                        <button type="button" data-group="milk" onclick="toggleFoodGroupSelection('milk', this)" class="fg-card flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 bg-gray-50 text-left transition">
-                            <span class="text-xl">🥛</span>
-                            <div>
-                                <div class="font-bold text-gray-800">นมจืด / แคลเซียม</div>
-                                <div class="text-[10px] text-gray-500">นมโคจืด นมถั่วเหลือง ปลาเล็ก</div>
-                            </div>
-                        </button>
-
-                        <button type="button" data-group="veg" onclick="toggleFoodGroupSelection('veg', this)" class="fg-card flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 bg-gray-50 text-left transition">
-                            <span class="text-xl">🥬</span>
-                            <div>
-                                <div class="font-bold text-gray-800">ผักใบเขียว / ผักสด</div>
-                                <div class="text-[10px] text-gray-500">ตำลึง คะน้า ผักบุ้ง บรอกโคลี</div>
-                            </div>
-                        </button>
-
-                        <button type="button" data-group="fruit" onclick="toggleFoodGroupSelection('fruit', this)" class="col-span-2 fg-card flex items-center gap-2.5 p-2.5 rounded-xl border border-gray-200 bg-gray-50 text-left transition">
-                            <span class="text-xl">🍌</span>
-                            <div>
-                                <div class="font-bold text-gray-800">ผลไม้สด (ไม่หวานจัด)</div>
-                                <div class="text-[10px] text-gray-500">กล้วยน้ำว้า ฝรั่ง มะละกอสุก ส้ม แก้วมังกร</div>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Menu Description Input -->
-                <div>
-                    <input type="text" id="mealNoteInput" placeholder="ระบุชื่อเมนูอาหาร (เช่น ต้มจืดตำลึงหมูสับ, ไข่ต้ม 1 ฟอง)" class="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs focus:outline-none focus:border-teal-500">
-                </div>
-
-                <button onclick="saveDailyMeal()" class="w-full py-2.5 rounded-xl bg-deepMint hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-utensils"></i> บันทึกมื้ออาหารและวิเคราะห์สารอาหาร (+15 คะแนน)
-                </button>
-            </div>
-
-            <!-- Water Intake & Prenatal Supplements Tracker -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Water Counter -->
-                <div class="bg-white rounded-2xl p-3.5 border border-sky-100 shadow-xs space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-sky-900 flex items-center gap-1.5">
-                            <i class="fa-solid fa-glass-water text-sky-500"></i> ดื่มน้ำสะอาด
-                        </span>
-                        <span id="waterCountText" class="text-xs font-bold text-sky-700">6 / 8 แก้ว</span>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 pt-1">
-                        <button onclick="updateWater(-1)" class="w-8 h-8 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm">-</button>
-                        <div id="waterGlassesVisual" class="flex gap-1 text-sky-500 text-xs"></div>
-                        <button onclick="updateWater(1)" class="w-8 h-8 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm">+</button>
-                    </div>
-                </div>
-
-                <!-- Prenatal Vitamins Checklist -->
-                <div class="bg-white rounded-2xl p-3.5 border border-amber-100 shadow-xs space-y-2">
-                    <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-pills text-amber-500"></i> ยาบำรุงครรภ์วันนี้
-                    </div>
-                    <div class="space-y-1.5 text-[11px]">
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" id="suppIron" onchange="toggleSupplement('iron')" class="rounded text-teal-600 focus:ring-0">
-                            <span class="text-gray-700">ยาเม็ดเสริมธาตุเหล็ก / โฟลิก</span>
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" id="suppCalcium" onchange="toggleSupplement('calcium')" class="rounded text-teal-600 focus:ring-0">
-                            <span class="text-gray-700">ยาเม็ดแคลเซียม (ทานคนละเวลากับเหล็ก)</span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Real-time Nutritional Adequacy Analyzer -->
-            <div class="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl p-4 border border-teal-200 space-y-3">
-                <div class="flex items-center justify-between">
-                    <h4 class="text-xs font-bold text-teal-950 flex items-center gap-1.5">
-                        <i class="fa-solid fa-chart-pie text-deepMint"></i>
-                        วิเคราะห์ความเพียงพอของสารอาหารวันนี้
-                    </h4>
-                    <span id="dailyMealSummaryBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-deepMint text-white">บันทึกแล้ว 2 มื้อ</span>
-                </div>
-
-                <!-- Nutrient Progress Bars -->
-                <div class="grid grid-cols-2 gap-2.5 text-[11px]">
-                    <div class="bg-white/90 p-2.5 rounded-xl border border-teal-100">
-                        <div class="flex justify-between font-semibold mb-1">
-                            <span class="text-gray-700">พลังงาน (Energy)</span>
-                            <span id="nutrEnergyPct" class="text-deepMint">70%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-1.5">
-                            <div id="nutrEnergyBar" class="bg-teal-500 h-1.5 rounded-full transition-all" style="width: 70%"></div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white/90 p-2.5 rounded-xl border border-teal-100">
-                        <div class="flex justify-between font-semibold mb-1">
-                            <span class="text-gray-700">โปรตีน (Protein)</span>
-                            <span id="nutrProteinPct" class="text-deepPink">80%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-1.5">
-                            <div id="nutrProteinBar" class="bg-pink-500 h-1.5 rounded-full transition-all" style="width: 80%"></div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white/90 p-2.5 rounded-xl border border-teal-100">
-                        <div class="flex justify-between font-semibold mb-1">
-                            <span class="text-gray-700">ธาตุเหล็ก (Iron)</span>
-                            <span id="nutrIronPct" class="text-amber-700">65%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-1.5">
-                            <div id="nutrIronBar" class="bg-amber-500 h-1.5 rounded-full transition-all" style="width: 65%"></div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white/90 p-2.5 rounded-xl border border-teal-100">
-                        <div class="flex justify-between font-semibold mb-1">
-                            <span class="text-gray-700">แคลเซียม (Calcium)</span>
-                            <span id="nutrCalciumPct" class="text-blue-700">75%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-1.5">
-                            <div id="nutrCalciumBar" class="bg-blue-500 h-1.5 rounded-full transition-all" style="width: 75%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Personalized Mindful Eating Feedback -->
-                <div id="mindfulFeedbackBox" class="bg-white/95 rounded-xl p-3 border border-teal-200 text-xs text-gray-700 leading-relaxed font-body">
-                    <!-- Dynamic feedback injected here -->
-                </div>
-
-                <!-- Today's Logged Meals List -->
-                <div id="todayMealsHistoryList" class="space-y-1.5 pt-1">
-                    <!-- Dynamic meal logs -->
-                </div>
-            </div>
-
-            <!-- Curated Local Isan / Thai LBW Prevention Recipes -->
-            <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-xs space-y-3">
-                <div class="flex items-center justify-between">
-                    <h4 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-bowl-rice text-amber-500"></i>
-                        เมนูท้องถิ่นอีสาน-ไทย เพิ่มน้ำหนักลูกน้อย
-                    </h4>
-                    <select id="recipeFilter" onchange="renderRecipeCards()" class="text-[11px] border border-amber-200 rounded-lg px-2 py-1 bg-amber-50/50 text-amber-900 focus:outline-none">
-                        <option value="ALL">ทุกเมนูแนะนำ</option>
-                        <option value="PROTEIN">เน้นโปรตีนสูง</option>
-                        <option value="IRON">เน้นธาตุเหล็ก/บำรุงเลือด</option>
-                    </select>
-                </div>
-
-                <div id="recipeCardsContainer" class="space-y-2.5">
-                    <!-- Rendered via JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- TAB 3: MAMAGROW (สุขภาพของฉัน & คาดการณ์น้ำหนักทารก - AVOID LBW)   -->
-        <!-- ================================================================= -->
-        <section id="panel-mamagrow" class="tab-panel hidden space-y-4 animate-panel">
-            <!-- Weight Log Entry & Custom SVG Growth Curve -->
-            <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-xs space-y-3.5">
-                <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-                    <h3 class="text-sm font-bold text-amber-900 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-lg bg-pastelYellow border border-amber-300 text-deepAmber flex items-center justify-center text-xs font-bold">3</span>
-                        กราฟติดตามน้ำหนักแม่ & ป้องกัน LBW
-                    </h3>
-                    <span id="growIomTag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">เกณฑ์ BMI ปกติ</span>
-                </div>
-
-                <!-- Add New Weight Record -->
-                <div class="grid grid-cols-12 gap-2 items-end text-xs">
-                    <div class="col-span-4">
-                        <label class="block text-[11px] text-gray-600 mb-1">อายุครรภ์ (สัปดาห์)</label>
-                        <input type="number" id="growWeekInput" min="1" max="42" class="w-full rounded-xl border border-gray-200 px-2.5 py-2 font-semibold">
-                    </div>
-                    <div class="col-span-5">
-                        <label class="block text-[11px] text-gray-600 mb-1">น้ำหนักที่ชั่งได้ (กก.)</label>
-                        <input type="number" step="0.1" id="growWeightInput" class="w-full rounded-xl border border-gray-200 px-2.5 py-2 font-semibold">
-                    </div>
-                    <div class="col-span-3">
-                        <button onclick="recordWeightEntry()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-xs transition">
-                            + บันทึก
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Custom Responsive Interactive SVG Chart -->
-                <div class="bg-[#FFFDF9] rounded-2xl p-3 border border-amber-100">
-                    <div class="flex items-center justify-between text-[10px] text-gray-500 mb-2">
-                        <span class="font-semibold text-gray-700">กราฟน้ำหนักเพิ่มสะสมเทียบเกณฑ์มาตรฐาน IOM (0–40 สัปดาห์)</span>
-                        <div class="flex items-center gap-2">
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-deepPink inline-block"></span>คุณแม่</span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-teal-200 inline-block"></span>โซนปลอดภัย</span>
-                        </div>
-                    </div>
-                    <div id="svgWeightChartContainer" class="w-full overflow-hidden">
-                        <!-- Custom SVG injected by JS -->
-                    </div>
-                </div>
-
-                <!-- LBW Risk & Estimated Fetal Weight (EFW) Card -->
-                <div id="lbwRiskCard" class="rounded-2xl p-3.5 bg-emerald-50 border border-emerald-200 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <div class="text-[10px] font-semibold text-emerald-700">การประเมินความเสี่ยงทารกแรกเกิดน้ำหนักตัวน้อย (LBW)</div>
-                            <div class="text-sm font-bold text-emerald-950" id="efwEstimateTitle">คาดการณ์น้ำหนักทารก: ~1,180 กรัม (เปอร์เซ็นไทล์ที่ 52)</div>
-                        </div>
-                        <span id="lbwRiskBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white shrink-0">
-                            ปกติตามเกณฑ์
-                        </span>
-                    </div>
-                    <p id="lbwHbmActionText" class="text-xs text-gray-700 leading-relaxed font-body">
-                        น้ำหนักคุณแม่เพิ่มขึ้นตามเกณฑ์มาตรฐาน ช่วยให้รกส่งผ่านสารอาหารไปเลี้ยงทารกได้อย่างเต็มที่ ลดโอกาสเสี่ยงทารกน้ำหนักตัวน้อยกว่า 2,500 กรัมได้เป็นอย่างดีค่ะ
-                    </p>
-                </div>
-
-                <!-- Weight History Table -->
-                <div class="space-y-1.5">
-                    <div class="text-xs font-bold text-gray-700">ประวัติการบันทึกน้ำหนัก</div>
-                    <div class="max-h-40 overflow-y-auto rounded-xl border border-gray-100">
-                        <table class="w-full text-left text-xs">
-                            <thead class="bg-gray-50 text-gray-500 text-[10px]">
-                                <tr>
-                                    <th class="py-2 px-3">อายุครรภ์</th>
-                                    <th class="py-2 px-3">น้ำหนัก (กก.)</th>
-                                    <th class="py-2 px-3">เพิ่มสะสม</th>
-                                    <th class="py-2 px-3 text-right">จัดการ</th>
-                                </tr>
-                            </thead>
-                            <tbody id="weightHistoryTbody" class="divide-y divide-gray-100 bg-white">
-                                <!-- Rendered via JS -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- TAB 4: MAMAFACT (สมุดสุขภาพ & คลังความรู้ฉุกเฉิน)                 -->
-        <!-- ================================================================= -->
-        <section id="panel-mamafact" class="tab-panel hidden space-y-4 animate-panel">
-            <!-- Sub-navigation Pills -->
-            <div class="flex gap-1.5 overflow-x-auto pb-1 text-xs">
-                <button onclick="switchFactSubView('guide', this)" class="fact-pill-btn px-3 py-2 rounded-full bg-deepBlue text-white font-bold shrink-0 transition">🥦 อาหารควรทาน/เลี่ยง</button>
-                <button onclick="switchFactSubView('danger', this)" class="fact-pill-btn px-3 py-2 rounded-full bg-white border border-gray-200 text-gray-700 font-medium shrink-0 transition">⚠️ สัญญาณอันตราย & นับลูกดิ้น</button>
-                <button onclick="switchFactSubView('book', this)" class="fact-pill-btn px-3 py-2 rounded-full bg-white border border-gray-200 text-gray-700 font-medium shrink-0 transition">📒 สมุดสุขภาพฉัน</button>
-                <button onclick="switchFactSubView('emergency', this)" class="fact-pill-btn px-3 py-2 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-bold shrink-0 transition">🚨 ฉุกเฉิน รพ.สุรินทร์</button>
-            </div>
-
-            <!-- Sub-view 1: Food Guide -->
-            <div id="fact-sub-guide" class="fact-sub-view space-y-3">
-                <div class="bg-emerald-50/90 rounded-2xl p-4 border border-emerald-200 space-y-2">
-                    <h4 class="text-xs font-bold text-emerald-900 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
-                        อาหารที่ควรบริโภค (เพิ่มน้ำหนักลูกน้อยให้แข็งแรง)
-                    </h4>
-                    <ul class="text-xs text-gray-700 space-y-2 list-disc pl-4 font-body">
-                        <li><strong>โปรตีนคุณภาพสูงทุกมื้อ:</strong> ไข่ต้มสุกวันละ 1–2 ฟอง, เนื้อปลา (ปลานิล ปลาช่อน ปลาทู), เนื้อหมู/ไก่ไม่ติดมัน, เต้าหู้, ถั่วเมล็ดแห้ง</li>
-                        <li><strong>ธาตุเหล็กและโฟเลตป้องกันโลหิตจาง:</strong> ตับหมู/ตับไก่, เลือดหมู, ผักใบเขียวเข้ม (ตำลึง ผักโขม คะน้า บรอกโคลี)</li>
-                        <li><strong>แคลเซียมสร้างกระดูกทารก:</strong> นมโคสดรสจืดวันละ 2–3 แก้ว, ปลาเล็กปลาน้อยทอดกรอบ, งาดำ</li>
-                        <li><strong>ผลไม้สดวิตามินซีสูง:</strong> ฝรั่ง, ส้ม, มะละกอสุก, กล้วยน้ำว้า (ทานหลังอาหารช่วยดูดซึมธาตุเหล็กได้ดีขึ้น)</li>
-                    </ul>
-                </div>
-
-                <div class="bg-rose-50/90 rounded-2xl p-4 border border-rose-200 space-y-2">
-                    <h4 class="text-xs font-bold text-rose-900 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-xmark text-rose-600 text-sm"></i>
-                        อาหารที่ควรหลีกเลี่ยงขณะตั้งครรภ์
-                    </h4>
-                    <ul class="text-xs text-gray-700 space-y-2 list-disc pl-4 font-body">
-                        <li><strong>อาหารสุกๆ ดิบๆ และของหมักดอง:</strong> ปลาร้าดิบ, ก้อย, แหนม, ไข่ลวกไม่สุก, มะม่วงดอง (เสี่ยงพยาธิ เชื้อแบคทีเรีย และโซเดียมสูง)</li>
-                        <li><strong>คาเฟอีน แอลกอฮอล์ และเครื่องดื่มชูกำลัง:</strong> ชา กาแฟ น้ำอัดลม (ขัดขวางการดูดซึมธาตุเหล็กและทำให้หลอดเลือดรัดตัว ลูกตัวเล็ก)</li>
-                        <li><strong>อาหารรสจัด หวานจัด เค็มจัด:</strong> บะหมี่กึ่งสำเร็จรูป ขนมกรุบกรอบ (เสี่ยงครรภ์เป็นพิษและเบาหวานขณะตั้งครรภ์)</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Sub-view 2: Danger Signs & Fetal Kick Counter -->
-            <div id="fact-sub-danger" class="fact-sub-view hidden space-y-3">
-                <!-- Interactive Fetal Kick Counter Mini-Tool -->
-                <div class="bg-white rounded-2xl p-4 border border-pink-200 shadow-xs space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-bold text-deepPink flex items-center gap-1.5">
-                            <i class="fa-solid fa-shoe-prints"></i> เครื่องช่วยนับลูกดิ้นวันนี้ (หลังมื้ออาหาร)
-                        </h4>
-                        <span id="kickCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-100 text-deepPink">0 ครั้ง</span>
-                    </div>
-                    <p class="text-[11px] text-gray-500">เกณฑ์ปกติ: ลูกควรดิ้นรวมกัน <strong>อย่างน้อย 10 ครั้ง ใน 12 ชั่วโมง</strong> (หรือหลังทานอาหาร 1 ชม. ดิ้นอย่างน้อย 3 ครั้ง)</p>
-                    <div class="flex gap-2">
-                        <button onclick="incrementFetalKick()" class="flex-1 py-2.5 rounded-xl bg-deepPink hover:bg-pink-800 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-heart-pulse"></i> แตะเมื่อลูกดิ้น (+1)
-                        </button>
-                        <button onclick="resetFetalKick()" class="px-3 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-semibold">
-                            เริ่มนับใหม่
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Danger Signs Checklist -->
-                <div class="bg-red-50 rounded-2xl p-4 border border-red-200 space-y-2.5">
-                    <h4 class="text-xs font-bold text-red-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-triangle-exclamation text-red-600"></i>
-                        อาการผิดปกติที่ต้องรีบมาโรงพยาบาลทันที!
-                    </h4>
-                    <div class="space-y-2 text-xs">
-                        <div class="bg-white p-2.5 rounded-xl border border-red-100 flex items-start gap-2.5">
-                            <span class="text-base">👶</span>
-                            <div><strong>ลูกดิ้นน้อยลงชัดเจน</strong> หรือไม่ดิ้นเลยติดต่อกันเกิน 2–3 ชั่วโมง</div>
-                        </div>
-                        <div class="bg-white p-2.5 rounded-xl border border-red-100 flex items-start gap-2.5">
-                            <span class="text-base">🩸</span>
-                            <div><strong>มีเลือดออกทางช่องคลอด</strong> หรือมีน้ำใสๆ ไหลออกมากผิดปกติ (น้ำเดิน)</div>
-                        </div>
-                        <div class="bg-white p-2.5 rounded-xl border border-red-100 flex items-start gap-2.5">
-                            <span class="text-base">🤕</span>
-                            <div><strong>ปวดศีรษะรุนแรง ตาพร่ามัว จุกแน่นลิ้นปี่</strong> หน้าและมือบวม (สัญญาณครรภ์เป็นพิษ)</div>
-                        </div>
-                        <div class="bg-white p-2.5 rounded-xl border border-red-100 flex items-start gap-2.5">
-                            <span class="text-base">🔥</span>
-                            <div><strong>มีไข้สูง หนาวสั่น ปัสสาวะแสบขัด</strong> หรือปวดท้องเกร็งถี่ก่อนอายุครรภ์ 37 สัปดาห์</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sub-view 3: Longitudinal Personal Health Book Summary -->
-            <div id="fact-sub-book" class="fact-sub-view hidden space-y-3">
-                <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-xs space-y-3 text-xs">
-                    <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-                        <h4 class="font-bold text-deepBlue flex items-center gap-1.5">
-                            <i class="fa-solid fa-book-medical"></i>
-                            สมุดบันทึกสุขภาพดิจิทัล (สรุปผลการดูแลตนเอง)
-                        </h4>
-                        <span class="text-[10px] text-gray-400">อัปเดตเรียลไทม์</span>
-                    </div>
-                    <div id="personalHealthBookSummary" class="space-y-2.5 font-body">
-                        <!-- Dynamically populated -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sub-view 4: Emergency Contact Surin Hospital -->
-            <div id="fact-sub-emergency" class="fact-sub-view hidden space-y-3">
-                <div class="bg-white rounded-2xl p-4 border border-rose-200 shadow-xs space-y-3">
-                    <h4 class="text-xs font-bold text-rose-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-phone-volume text-rose-600"></i>
-                        สายด่วนปรึกษาและติดต่อฉุกเฉิน โรงพยาบาลสุรินทร์
-                    </h4>
-
-                    <div class="space-y-2 text-xs">
-                        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between">
-                            <div>
-                                <div class="font-bold text-rose-950">ห้องคลอด โรงพยาบาลสุรินทร์ (24 ชม.)</div>
-                                <div class="text-[11px] text-rose-700">โทร. 044-511-006 ต่อ 1120</div>
-                            </div>
-                            <a href="tel:044511006" onclick="showToast('กำลังโทรออกไปยังห้องคลอด รพ.สุรินทร์...')" class="px-3 py-2 rounded-xl bg-rose-600 text-white font-bold shadow-2xs">
-                                <i class="fa-solid fa-phone mr-1"></i> โทรด่วน
-                            </a>
-                        </div>
-
-                        <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-between">
-                            <div>
-                                <div class="font-bold text-teal-950">คลินิกฝากครรภ์ (ANC) รพ.สุรินทร์</div>
-                                <div class="text-[11px] text-teal-700">วันจันทร์–ศุกร์ 08:00–16:00 น.</div>
-                            </div>
-                            <a href="tel:044511006" onclick="showToast('กำลังโทรออกไปยังคลินิกฝากครรภ์ รพ.สุรินทร์...')" class="px-3 py-2 rounded-xl bg-deepMint text-white font-bold shadow-2xs">
-                                <i class="fa-solid fa-phone mr-1"></i> โทรปรึกษา
-                            </a>
-                        </div>
-
-                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
-                            <div>
-                                <div class="font-bold text-amber-950">สายด่วนเจ็บป่วยฉุกเฉินแห่งชาติ</div>
-                                <div class="text-[11px] text-amber-800">บริการรถพยาบาลฉุกเฉินทั่วประเทศ</div>
-                            </div>
-                            <a href="tel:1669" onclick="showToast('กำลังเชื่อมต่อสายด่วนฉุกเฉิน 1669...')" class="px-3 py-2 rounded-xl bg-amber-600 text-white font-bold shadow-2xs">
-                                <i class="fa-solid fa-truck-medical mr-1"></i> 1669
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- NURSE & RESEARCHER ADMIN DASHBOARD VIEW                               -->
-    <!-- ===================================================================== -->
-    <main id="adminMainView" class="hidden flex-1 p-4 sm:p-6 space-y-5 animate-panel">
-        <!-- Admin Hero Banner -->
-        <div class="bg-gradient-to-r from-slate-800 via-slate-900 to-teal-900 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[11px] font-semibold">
-                    <i class="fa-solid fa-flask"></i> ระบบฐานข้อมูลวิจัย & คลินิกฝากครรภ์ (ANC)
-                </div>
-                <h2 class="text-lg sm:text-xl font-bold">แดชบอร์ดพยาบาลและนักวิจัย (MAMA Care Cohort)</h2>
-                <p class="text-xs text-slate-300">โครงการพัฒนารูปแบบการส่งเสริมโภชนาการในหญิงตั้งครรภ์ เพื่อป้องกันทารกแรกเกิดน้ำหนักตัวน้อย (LBW) • รพ.สุรินทร์</p>
-            </div>
-            <button onclick="downloadResearchCSV()" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs shadow-sm transition flex items-center justify-center gap-2 shrink-0">
-                <i class="fa-solid fa-file-excel text-sm"></i> ดาวน์โหลดข้อมูลวิจัย (.CSV / SPSS)
+    <!-- ==================== 1. หน้าต่างใส่รหัสผ่านสำหรับพยาบาล (?role=admin) ==================== -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="w-16 h-16 bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">🔐</div>
+            <h2 class="text-xl font-bold text-slate-800">เข้าสู่ระบบเจ้าหน้าที่ / นักวิจัย</h2>
+            <p class="text-xs text-slate-500 mt-1 mb-4">โรงพยาบาลสุรินทร์ & ม.ราชภัฏนครราชสีมา</p>
+            <input type="password" id="admin-pin-input" placeholder="กรอกรหัส PIN (ค่าเริ่มต้น: 2026)" 
+                class="w-full text-center text-lg tracking-widest border-2 border-slate-200 rounded-xl px-4 py-3 mb-3 focus:outline-none focus:border-pink-500">
+            <p id="pin-error" class="text-xs text-red-500 hidden mb-3">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่ค่ะ</p>
+            <button onclick="verifyAdminPin()" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 rounded-xl shadow-md transition">
+                ยืนยันเข้าสู่ระบบ
+            </button>
+            <button onclick="exitToMamaView()" class="w-full mt-2 text-xs text-slate-400 hover:text-slate-600 py-2">
+                กลับไปหน้าจอคุณแม่ตั้งครรภ์
             </button>
         </div>
+    </div>
 
-        <!-- 5 Cohort KPI Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
-                <div class="text-[11px] text-slate-500 font-medium">กลุ่มตัวอย่างทั้งหมด</div>
-                <div class="text-xl font-bold text-slate-800 mt-1" id="kpiTotalEnrolled">48 ราย</div>
-                <div class="text-[10px] text-emerald-600 mt-0.5">+1 เคสเรียลไทม์</div>
+    <!-- ==================== 2. มุมมองพยาบาล / นักวิจัย (ADMIN VIEW) ==================== -->
+    <div id="admin-view" class="hidden max-w-6xl w-full mx-auto p-4 md:p-6">
+        <header class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-wrap justify-between items-center gap-4 mb-6">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-pink-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">ADMIN / RESEARCHER</span>
+                    <h1 class="text-xl font-bold text-slate-800">ระบบติดตามโภชนาการหญิงตั้งครรภ์ (MAMA Care SRH)</h1>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">คลินิกฝากครรภ์ โรงพยาบาลสุรินทร์ ร่วมกับ มหาวิทยาลัยราชภัฏนครราชสีมา</p>
             </div>
-            <div class="bg-rose-50 p-3.5 rounded-2xl border border-rose-200 shadow-2xs">
-                <div class="text-[11px] text-rose-700 font-semibold">กลุ่มเสี่ยงสูง LBW</div>
-                <div class="text-xl font-bold text-rose-700 mt-1" id="kpiHighRiskCount">7 ราย</div>
-                <div class="text-[10px] text-rose-600 mt-0.5">น้ำหนักขึ้นต่ำกว่าเกณฑ์ IOM</div>
+            <div class="flex gap-2">
+                <button onclick="exportResearchCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2">
+                    📥 ดาวน์โหลดข้อมูลวิจัย (.CSV)
+                </button>
+                <button onclick="exitToMamaView()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2.5 rounded-xl">
+                    ออกจากระบบ
+                </button>
             </div>
-            <div class="bg-purple-50 p-3.5 rounded-2xl border border-purple-200 shadow-2xs">
-                <div class="text-[11px] text-purple-700 font-semibold">คะแนนความเชื่อ (HBM)</div>
-                <div class="text-xl font-bold text-purple-800 mt-1" id="kpiMeanHbm">6.8 / 8</div>
-                <div class="text-[10px] text-purple-600 mt-0.5">ค่าเฉลี่ยความตระหนักรู้</div>
+        </header>
+
+        <!-- สรุปตัวเลขภาพรวมงานวิจัย -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                <p class="text-xs text-slate-500">กลุ่มตัวอย่างทั้งหมด</p>
+                <p class="text-2xl font-bold text-slate-800 mt-1">45 ราย</p>
+                <span class="text-[11px] text-emerald-600">บันทึกข้อมูลสม่ำเสมอ 88%</span>
             </div>
-            <div class="bg-teal-50 p-3.5 rounded-2xl border border-teal-200 shadow-2xs">
-                <div class="text-[11px] text-teal-700 font-semibold">ความสม่ำเสมอการกิน</div>
-                <div class="text-xl font-bold text-teal-800 mt-1">86.4%</div>
-                <div class="text-[10px] text-teal-600 mt-0.5">Mindful Eating Compliance</div>
+            <div class="bg-rose-50 p-4 rounded-2xl border border-rose-100 shadow-sm">
+                <p class="text-xs text-rose-700 font-medium">กลุ่มเสี่ยงทารกน้ำหนักน้อย (LBW)</p>
+                <p class="text-2xl font-bold text-rose-600 mt-1">6 ราย</p>
+                <span class="text-[11px] text-rose-600">น้ำหนักขึ้นน้อยกว่าเกณฑ์ IOM</span>
             </div>
-            <div class="col-span-2 sm:col-span-1 bg-amber-50 p-3.5 rounded-2xl border border-amber-200 shadow-2xs">
-                <div class="text-[11px] text-amber-800 font-semibold">นัด ANC สัปดาห์นี้</div>
-                <div class="text-xl font-bold text-amber-800 mt-1">12 ราย</div>
-                <div class="text-[10px] text-amber-700 mt-0.5">ยืนยันมาตามนัด 100%</div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                <p class="text-xs text-slate-500">คะแนนความเชื่อสุขภาพเฉลี่ย</p>
+                <p class="text-2xl font-bold text-indigo-600 mt-1">84.5%</p>
+                <span class="text-[11px] text-slate-500">เพิ่มขึ้นจากก่อนเข้าร่วม +22%</span>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                <p class="text-xs text-slate-500">พฤติกรรม Mindful Eating</p>
+                <p class="text-2xl font-bold text-teal-600 mt-1">4.2 / 5.0</p>
+                <span class="text-[11px] text-slate-500">ทานโปรตีนครบตามเกณฑ์</span>
             </div>
         </div>
 
-        <!-- Search, Filter & Cohort Table -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="relative flex-1 max-w-sm">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="adminSearchInput" oninput="renderAdminCohortTable()" placeholder="ค้นหาชื่อคุณแม่ หรือรหัส HN..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-500">
-                </div>
-                <div class="flex items-center gap-2">
-                    <select id="adminRiskSelect" onchange="renderAdminCohortTable()" class="text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none">
-                        <option value="ALL">สถานะทั้งหมด</option>
-                        <option value="RISK">⚠️ เฉพาะกลุ่มเสี่ยง LBW</option>
-                        <option value="NORMAL">✅ เกณฑ์ปกติ</option>
-                    </select>
-                </div>
+        <!-- ตารางรายชื่อคุณแม่ -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex justify-between items-center">
+                <h2 class="font-bold text-slate-800">รายชื่อหญิงตั้งครรภ์และสถานะความเสี่ยง</h2>
+                <span class="text-xs text-slate-400">อัปเดตล่าสุด: วันนี้</span>
             </div>
-
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
-                    <thead class="bg-slate-50 text-slate-600 text-[11px] border-b border-slate-200">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-600 text-xs">
                         <tr>
-                            <th class="py-3 px-4">HN / ชื่อ-สกุล</th>
-                            <th class="py-3 px-3">อายุครรภ์ (GA)</th>
-                            <th class="py-3 px-3">Pre-BMI</th>
-                            <th class="py-3 px-3">น้ำหนักเพิ่ม</th>
-                            <th class="py-3 px-3">คะแนน HBM</th>
-                            <th class="py-3 px-3">ความเสี่ยง LBW</th>
-                            <th class="py-3 px-4 text-right">การติดตาม</th>
+                            <th class="p-3">รหัส / ชื่อคุณแม่</th>
+                            <th class="p-3">อายุครรภ์</th>
+                            <th class="p-3">BMI ก่อนท้อง</th>
+                            <th class="p-3">น้ำหนักเพิ่มสะสม</th>
+                            <th class="p-3">สถานะประเมิน LBW</th>
+                            <th class="p-3">การจัดการ</th>
                         </tr>
                     </thead>
-                    <tbody id="adminTableBody" class="divide-y divide-slate-100">
-                        <!-- Rendered dynamically -->
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="bg-rose-50/40">
+                            <td class="p-3 font-medium">HN-69012 คุณศิริพร ใจดี</td>
+                            <td class="p-3">28 สัปดาห์ 3 วัน</td>
+                            <td class="p-3">17.8 (ผอม)</td>
+                            <td class="p-3 text-rose-600 font-bold">+4.2 กก. (ต่ำกว่าเกณฑ์)</td>
+                            <td class="p-3"><span class="bg-rose-100 text-rose-700 text-xs px-2.5 py-1 rounded-full font-medium">⚠️ เสี่ยง LBW สูง</span></td>
+                            <td class="p-3"><button onclick="alert('ส่งการ์ดแจ้งเตือนแนะนำเมนูโปรตีนสูงไปยัง LINE คุณศิริพร เรียบร้อยแล้ว')" class="text-xs bg-pink-600 text-white px-3 py-1.5 rounded-lg">ทักแชตติดตาม</button></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">HN-69015 คุณกนกวรรณ รักษ์ไทย</td>
+                            <td class="p-3">32 สัปดาห์ 1 วัน</td>
+                            <td class="p-3">21.4 (ปกติ)</td>
+                            <td class="p-3 text-emerald-600 font-bold">+9.5 กก. (ตามเกณฑ์)</td>
+                            <td class="p-3"><span class="bg-emerald-100 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-medium">✅ เกณฑ์ปกติ</span></td>
+                            <td class="p-3"><button onclick="alert('ส่งสติกเกอร์ชื่นชมไปยัง LINE คุณกนกวรรณ เรียบร้อยแล้ว')" class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg">ส่งกำลังใจ</button></td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
         </div>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- BOTTOM FIXED 4-PILLAR RICH MENU NAVIGATION                            -->
-    <!-- ===================================================================== -->
-    <nav id="bottomLiffNav" class="fixed bottom-0 left-0 right-0 max-w-[500px] mx-auto bg-white/95 backdrop-blur-md border-t border-pink-100 px-2 py-2 z-40 shadow-[0_-6px_20px_rgba(0,0,0,0.06)]">
-        <div class="grid grid-cols-4 gap-1.5 text-center">
-            <!-- Pillar 1: MamaCheck -->
-            <button onclick="switchLiffTab('mamacheck', this)" class="liff-nav-btn nav-pill-active flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl bg-[#FCE4EC] border-deepPink text-pink-950 transition">
-                <i class="fa-solid fa-calendar-check text-base text-deepPink mb-0.5"></i>
-                <span class="text-[10px] font-bold leading-none">MamaCheck</span>
-                <span class="text-[9px] text-pink-800 mt-0.5 truncate w-full">การตั้งครรภ์</span>
-            </button>
-
-            <!-- Pillar 2: MamaKin -->
-            <button onclick="switchLiffTab('mamakin', this)" class="liff-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl bg-[#E0F2F1]/75 border border-transparent text-teal-950 transition">
-                <i class="fa-solid fa-bowl-food text-base text-deepMint mb-0.5"></i>
-                <span class="text-[10px] font-bold leading-none">MamaKin</span>
-                <span class="text-[9px] text-teal-800 mt-0.5 truncate w-full">วันนี้กินอะไรดี</span>
-            </button>
-
-            <!-- Pillar 3: MamaGrow -->
-            <button onclick="switchLiffTab('mamagrow', this)" class="liff-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl bg-[#FFFDE7] border border-transparent text-amber-950 transition">
-                <i class="fa-solid fa-chart-line text-base text-deepAmber mb-0.5"></i>
-                <span class="text-[10px] font-bold leading-none">MamaGrow</span>
-                <span class="text-[9px] text-amber-800 mt-0.5 truncate w-full">สุขภาพของฉัน</span>
-            </button>
-
-            <!-- Pillar 4: MamaFact -->
-            <button onclick="switchLiffTab('mamafact', this)" class="liff-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl bg-[#E3F2FD]/80 border border-transparent text-blue-950 transition">
-                <i class="fa-solid fa-book-medical text-base text-deepBlue mb-0.5"></i>
-                <span class="text-[10px] font-bold leading-none">MamaFact</span>
-                <span class="text-[9px] text-blue-800 mt-0.5 truncate w-full">สมุดสุขภาพ</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- ===================================================================== -->
-    <!-- CUSTOM MODALS & TOAST NOTIFICATION (NO ALERT/CONFIRM USED)            -->
-    <!-- ===================================================================== -->
-    <!-- Reset Confirmation Modal -->
-    <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-xl space-y-3 text-center animate-panel">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-lg">
-                <i class="fa-solid fa-rotate-left"></i>
-            </div>
-            <h4 class="text-sm font-bold text-gray-800">รีเซ็ตข้อมูลตัวอย่างทั้งหมด?</h4>
-            <p class="text-xs text-gray-500">ข้อมูลที่บันทึกไว้ในเครื่องจะกลับไปเป็นค่าเริ่มต้นสำหรับการสาธิตระบบ</p>
-            <div class="grid grid-cols-2 gap-2 pt-2">
-                <button onclick="closeResetModal()" class="py-2 rounded-xl bg-gray-100 text-gray-700 text-xs font-semibold">ยกเลิก</button>
-                <button onclick="executeResetData()" class="py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">รีเซ็ตข้อมูล</button>
-            </div>
-        </div>
     </div>
 
-    <!-- Admin Case Detail Modal -->
-    <div id="caseDetailModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-xl space-y-3 animate-panel">
-            <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-                <h4 class="text-sm font-bold text-slate-800" id="modalCaseTitle">รายละเอียดการติดตามรายบุคคล</h4>
-                <button onclick="closeCaseModal()" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div id="modalCaseBody" class="text-xs text-gray-700 space-y-2"></div>
-            <div class="pt-2 flex justify-end gap-2">
-                <button onclick="closeCaseModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">ปิดหน้าต่าง</button>
-                <button id="modalSendLineBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5">
-                    <i class="fa-brands fa-line"></i> ส่งการ์ดแนะนำผ่าน LINE
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification Banner -->
-    <div id="toastBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92%] w-max bg-slate-900/95 text-white text-xs px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-all">
-        <i class="fa-solid fa-circle-check text-emerald-400"></i>
-        <span id="toastText">บันทึกเรียบร้อย</span>
-    </div>
-
-</div>
-
-<script>
-    // =========================================================================
-    // 1. DEFAULT STATE & PERSISTENT LOCALSTORAGE ENGINE
-    // =========================================================================
-    const STORAGE_KEY = 'MAMA_CARE_SRH_V1';
-
-    const defaultState = {
-        mode: 'MAMA', // 'MAMA' | 'ADMIN'
-        points: 145,
-        apptConfirmed: false,
-        kickCount: 4,
-        profile: {
-            hn: 'HN-69001',
-            name: 'คุณแม่สมหญิง ใจดี',
-            age: 27,
-            phone: '089-712-4589',
-            preWeight: 52.0,
-            height: 158,
-            lmp: '2026-05-24', // ~28w 3d relative to Dec 8, 2026
-            nextAppt: '2026-12-18',
-            apptTime: '08:30',
-            clinic: 'คลินิกฝากครรภ์ (ANC) ชั้น 2 รพ.สุรินทร์',
-            g: 1, p: 0, a: 0, l: 0
-        },
-        hbmAnswers: {}, // { q1: 'agree', ... }
-        hbmBonusClaimed: false,
-        selectedMealSlot: 'มื้อเช้า',
-        activeFoodGroups: ['carb', 'protein', 'milk', 'veg'],
-        dailyNutrition: {
-            '2026-12-08': {
-                water: 6,
-                supplements: { iron: true, calcium: false },
-                meals: [
-                    { slot: 'มื้อเช้า', groups: ['carb', 'protein', 'milk', 'veg'], note: 'ข้าวต้มหมูสับใส่ตำลึง + ไข่ต้ม 1 ฟอง + นมจืด' },
-                    { slot: 'มื้อกลางวัน', groups: ['carb', 'protein', 'veg'], note: 'ปลานิลนึ่งสมุนไพร + ข้าวสวย + ผักลวก' }
-                ]
-            }
-        },
-        weightHistory: [
-            { week: 12, weight: 52.6 },
-            { week: 16, weight: 54.1 },
-            { week: 20, weight: 55.9 },
-            { week: 24, weight: 57.7 },
-            { week: 28, weight: 59.5 }
-        ]
-    };
-
-    let state = loadState();
-
-    function loadState() {
-        try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return JSON.parse(JSON.stringify(defaultState));
-            return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
-        } catch (e) {
-            return JSON.parse(JSON.stringify(defaultState));
-        }
-    }
-
-    function saveState() {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-            console.warn('LocalStorage save failed:', e);
-        }
-    }
-
-    // =========================================================================
-    // 2. CLINICAL & OBSTETRIC CALCULATION HELPERS (BMI, IOM, GA, EDC, EFW)
-    // =========================================================================
-    function computeClinicalMetrics() {
-        const p = state.profile;
-        const hMeters = (parseFloat(p.height) || 158) / 100;
-        const preW = parseFloat(p.preWeight) || 52.0;
-        const bmi = +(preW / (hMeters * hMeters)).toFixed(1);
-
-        // IOM (Institute of Medicine) Guidelines by Pre-pregnancy BMI
-        let bmiCat = 'ปกติ';
-        let iomMin = 11.5;
-        let iomMax = 16.0;
-        let weeklyRate = 0.42;
-
-        if (bmi < 18.5) {
-            bmiCat = 'ผอม (น้ำหนักน้อย)';
-            iomMin = 12.5;
-            iomMax = 18.0;
-            weeklyRate = 0.51;
-        } else if (bmi >= 25.0 && bmi < 30.0) {
-            bmiCat = 'ท้วม (น้ำหนักเกิน)';
-            iomMin = 7.0;
-            iomMax = 11.5;
-            weeklyRate = 0.28;
-        } else if (bmi >= 30.0) {
-            bmiCat = 'อ้วน';
-            iomMin = 5.0;
-            iomMax = 9.0;
-            weeklyRate = 0.22;
-        }
-
-        // Gestational Age & EDC calculation (Reference date: Dec 8, 2026)
-        const refDate = new Date('2026-12-08T00:00:00');
-        const lmpDate = new Date((p.lmp || '2026-05-24') + 'T00:00:00');
-        const diffDays = Math.max(0, Math.floor((refDate - lmpDate) / (1000 * 60 * 60 * 24)));
-        const gaWeeks = Math.floor(diffDays / 7);
-        const gaDays = diffDays % 7;
-
-        const edcDate = new Date(lmpDate.getTime() + (280 * 24 * 60 * 60 * 1000));
-        const daysLeft = Math.max(0, Math.ceil((edcDate - refDate) / (1000 * 60 * 60 * 24)));
-
-        let trimester = 'ไตรมาสที่ 1 (1–13 สัปดาห์)';
-        if (gaWeeks >= 14 && gaWeeks <= 27) trimester = 'ไตรมาสที่ 2 (14–27 สัปดาห์)';
-        else if (gaWeeks >= 28) trimester = 'ไตรมาสที่ 3 (28–40 สัปดาห์)';
-
-        // Latest recorded weight & weight gain
-        const sortedWeights = [...state.weightHistory].sort((a, b) => a.week - b.week);
-        const latestEntry = sortedWeights.length > 0 ? sortedWeights[sortedWeights.length - 1] : { week: gaWeeks, weight: preW };
-        const currentWeight = latestEntry.weight;
-        const weightGain = +(currentWeight - preW).toFixed(1);
-
-        // Expected IOM gain range at current GA week
-        const w = Math.max(0, Math.min(40, latestEntry.week || gaWeeks));
-        let expectedMinAtWeek = 0;
-        let expectedMaxAtWeek = 0;
-        if (w <= 13) {
-            expectedMinAtWeek = +((w / 13) * 0.5).toFixed(1);
-            expectedMaxAtWeek = +((w / 13) * 2.0).toFixed(1);
-        } else {
-            expectedMinAtWeek = +(0.5 + (w - 13) * ((iomMin - 0.5) / 27)).toFixed(1);
-            expectedMaxAtWeek = +(2.0 + (w - 13) * ((iomMax - 2.0) / 27)).toFixed(1);
-        }
-
-        // LBW Risk Classification
-        let lbwRisk = 'NORMAL'; // 'NORMAL' | 'WATCH' | 'HIGH'
-        if (weightGain < expectedMinAtWeek - 1.0) lbwRisk = 'HIGH';
-        else if (weightGain < expectedMinAtWeek) lbwRisk = 'WATCH';
-
-        // Estimated Fetal Weight (EFW) approximation by GA (Hadlock reference curve)
-        const efwLookup = {
-            12: 14, 16: 100, 20: 300, 24: 600, 28: 1150, 30: 1500, 32: 1900, 34: 2350, 36: 2750, 38: 3100, 40: 3400
-        };
-        const closestW = Object.keys(efwLookup).reduce((prev, curr) => Math.abs(curr - gaWeeks) < Math.abs(prev - gaWeeks) ? curr : prev);
-        let baseEfw = efwLookup[closestW];
-        let percentile = 52;
-        if (lbwRisk === 'HIGH') {
-            baseEfw = Math.round(baseEfw * 0.84);
-            percentile = 14;
-        } else if (lbwRisk === 'WATCH') {
-            baseEfw = Math.round(baseEfw * 0.92);
-            percentile = 28;
-        }
-
-        return {
-            bmi, bmiCat, iomMin, iomMax, weeklyRate,
-            gaWeeks, gaDays, trimester, edcDate, daysLeft,
-            currentWeight, weightGain, expectedMinAtWeek, expectedMaxAtWeek,
-            lbwRisk, baseEfw, percentile
-        };
-    }
-
-    function formatThaiDate(dateObj) {
-        const thaiMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-        return `${dateObj.getDate()} ${thaiMonths[dateObj.getMonth()]} ${dateObj.getFullYear() + 543}`;
-    }
-
-    function getWeeklySpotlight(gaWeeks) {
-        if (gaWeeks < 14) {
-            return {
-                fetal: 'ลูกน้อยกำลังสร้างระบบประสาท สมอง และอวัยวะสำคัญครบทุกส่วน แม้คุณแม่อาจมีอาการแพ้ท้อง',
-                nutrition: 'เน้นโฟเลตและวิตามินบี 6 แบ่งทานมื้อเล็กๆ บ่อยครั้ง จิบน้ำอุ่น และเลือกโปรตีนย่อยง่าย เช่น ไข่ต้ม เต้าหู้'
-            };
-        } else if (gaWeeks < 28) {
-            return {
-                fetal: 'ลูกเริ่มได้ยินเสียงแม่และสร้างกระดูกแข็งแรง ต้องการแคลเซียมและธาตุเหล็กเพิ่มขึ้นเพื่อสร้างเม็ดเลือด',
-                nutrition: 'ดื่มนมจืดวันละ 2–3 แก้ว ทานตับหรือเลือดหมูสัปดาห์ละ 1–2 ครั้ง คู่กับผักใบเขียวและผลไม้วิตามินซีสูง'
-            };
-        } else {
-            return {
-                fetal: 'ลูกเริ่มสะสมชั้นไขมันใต้ผิวหนังและสร้างกล้ามเนื้ออย่างรวดเร็ว เป็นช่วงทองของการเพิ่มน้ำหนักทารกให้เกิน 2,500 กรัม',
-                nutrition: 'ห้ามอดอาหารช่วงใกล้คลอด! เน้นไข่ต้มวันละ 1–2 ฟอง ปลา/เนื้อสัตว์ไม่ติดมัน ข้าวกล้อง และนมจืดทุกวัน'
-            };
-        }
-    }
-
-    // =========================================================================
-    // 3. TOP SUMMARY CARD & NAVIGATION RENDERING
-    // =========================================================================
-    function refreshTopSummaryCard() {
-        const m = computeClinicalMetrics();
-        const p = state.profile;
-        const spotlight = getWeeklySpotlight(m.gaWeeks);
-
-        document.getElementById('cardMotherName').textContent = p.name;
-        document.getElementById('cardGpalSummary').textContent = `ประวัติครรภ์: G${p.g} P${p.p} A${p.a} L${p.l} • อายุ ${p.age} ปี`;
-        document.getElementById('cardBmiBadge').textContent = `BMI ${m.bmi} • ${m.bmiCat.split(' ')[0]}`;
-
-        document.getElementById('cardTotalPoints').textContent = state.points;
-        let rank = 'คุณแม่มือใหม่ 🌱';
-        if (state.points >= 200) rank = 'สุดยอดคุณแม่ต้นแบบ 👑';
-        else if (state.points >= 120) rank = 'คุณแม่มือโปร 🌟';
-        document.getElementById('cardRankTitle').textContent = rank;
-
-        document.getElementById('cardGA').textContent = `${m.gaWeeks} สัปดาห์ ${m.gaDays} วัน`;
-        document.getElementById('cardTrimester').textContent = m.trimester;
-        document.getElementById('cardEDC').textContent = formatThaiDate(m.edcDate);
-        document.getElementById('cardDaysLeft').textContent = `อีก ${m.daysLeft} วัน`;
-        document.getElementById('cardWeightGain').textContent = `${m.weightGain >= 0 ? '+' : ''}${m.weightGain} กก.`;
-        document.getElementById('cardIomTargetShort').textContent = `เป้า ${m.iomMin}–${m.iomMax} กก.`;
-
-        document.getElementById('cardFetalMilestone').textContent = spotlight.fetal;
-        document.getElementById('cardNutritionFocus').textContent = spotlight.nutrition;
-
-        if (p.nextAppt) {
-            const apptDate = new Date(p.nextAppt + 'T00:00:00');
-            document.getElementById('cardNextAppt').textContent = `${formatThaiDate(apptDate)} (${p.apptTime} น.)`;
-            document.getElementById('bannerApptText').textContent = `${formatThaiDate(apptDate)} เวลา ${p.apptTime} น. • ${p.clinic}`;
-        }
-
-        const lbwBadge = document.getElementById('cardLbwStatusBadge');
-        if (m.lbwRisk === 'HIGH') {
-            lbwBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white';
-            lbwBadge.textContent = '⚠️ เสี่ยงทารกน้ำหนักตัวน้อย (LBW)';
-        } else if (m.lbwRisk === 'WATCH') {
-            lbwBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
-            lbwBadge.textContent = '⚡ เฝ้าระวัง: น้ำหนักขึ้นน้อยกว่าเกณฑ์';
-        } else {
-            lbwBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
-            lbwBadge.textContent = '✅ การเติบโตปกติ (เสี่ยง LBW ต่ำ)';
-        }
-    }
-
-    function switchLiffTab(tabKey, btnEl) {
-        document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-        document.getElementById(`panel-${tabKey}`).classList.remove('hidden');
-
-        document.querySelectorAll('.liff-nav-btn').forEach(b => {
-            b.classList.remove('nav-pill-active', 'border-deepPink', 'border-deepMint', 'border-deepAmber', 'border-deepBlue');
-            b.classList.add('border-transparent');
-        });
-
-        btnEl.classList.add('nav-pill-active');
-        btnEl.classList.remove('border-transparent');
-        if (tabKey === 'mamacheck') btnEl.classList.add('border-deepPink');
-        if (tabKey === 'mamakin') {
-            btnEl.classList.add('border-deepMint');
-            renderMealDashboard();
-        }
-        if (tabKey === 'mamagrow') {
-            btnEl.classList.add('border-deepAmber');
-            renderGrowTab();
-        }
-        if (tabKey === 'mamafact') {
-            btnEl.classList.add('border-deepBlue');
-            renderPersonalHealthBook();
-        }
-    }
-
-    function toggleAppMode() {
-        const root = document.getElementById('appRoot');
-        const mamaView = document.getElementById('mamaMainView');
-        const adminView = document.getElementById('adminMainView');
-        const bottomNav = document.getElementById('bottomLiffNav');
-        const btnLabel = document.getElementById('roleSwitchLabel');
-        const btnIcon = document.getElementById('roleSwitchIcon');
-
-        if (state.mode === 'MAMA') {
-            state.mode = 'ADMIN';
-            root.classList.add('admin-mode');
-            mamaView.classList.add('hidden');
-            bottomNav.classList.add('hidden');
-            adminView.classList.remove('hidden');
-            btnLabel.textContent = 'มุมมองคุณแม่';
-            btnIcon.className = 'fa-solid fa-mobile-screen text-deepPink';
-            renderAdminCohortTable();
-        } else {
-            state.mode = 'MAMA';
-            root.classList.remove('admin-mode');
-            adminView.classList.add('hidden');
-            mamaView.classList.remove('hidden');
-            bottomNav.classList.remove('hidden');
-            btnLabel.textContent = 'มุมมองพยาบาล';
-            btnIcon.className = 'fa-solid fa-user-nurse text-deepMint';
-            refreshTopSummaryCard();
-        }
-    }
-
-    // =========================================================================
-    // 4. TAB 1: MAMACHECK (CLINICAL FORM + 8-ITEM HBM QUESTIONNAIRE)
-    // =========================================================================
-    const hbmQuestionnaire = [
-        {
-            id: 'q1',
-            domain: '1. การรับรู้โอกาสเสี่ยง (Perceived Susceptibility)',
-            text: 'หากคุณแม่มีน้ำหนักตัวขึ้นน้อยกว่าเกณฑ์มาตรฐานระหว่างตั้งครรภ์ ทารกในครรภ์มีโอกาสคลอดออกมาน้ำหนักตัวน้อยกว่า 2,500 กรัม (LBW) ได้สูง',
-            correct: 'agree',
-            feedback: {
-                agree: '✅ ถูกต้องค่ะ! น้ำหนักตัวแม่ที่เพิ่มขึ้นตามเกณฑ์เป็นตัวบ่งชี้สำคัญของการส่งผ่านสารอาหารไปสร้างน้ำหนักตัวทารก',
-                unsure: '💡 คำแนะนำ: จริงค่ะ งานวิจัยยืนยันว่าแม่ที่น้ำหนักขึ้นต่ำกว่าเกณฑ์ IOM มีความเสี่ยงสูงที่จะคลอดทารกน้ำหนักตัวน้อย (< 2,500 กรัม)',
-                disagree: '💡 ความจริงทางการแพทย์: ทารกได้รับสารอาหารจากแม่ทางรกโดยตรง หากแม่น้ำหนักขึ้นน้อย ลูกจะเสี่ยงน้ำหนักตัวน้อยค่ะ'
-            }
-        },
-        {
-            id: 'q2',
-            domain: '2. การรับรู้โอกาสเสี่ยง (Perceived Susceptibility)',
-            text: 'แม้คุณแม่จะรูปร่างเล็กหรือผอมมาก่อนตั้งครรภ์ แต่หากทานอาหารครบ 5 หมู่และเพิ่มพลังงานเพียงพอ ลูกก็สามารถมีน้ำหนักแรกเกิดตามเกณฑ์ปกติได้',
-            correct: 'agree',
-            feedback: {
-                agree: '✅ ยอดเยี่ยมค่ะ! คุณแม่ที่มี BMI ก่อนท้องน้อย (< 18.5) สามารถมีลูกน้ำหนักสมบูรณ์ได้ด้วยการทานอาหารคุณภาพให้ได้ตามเป้า 12.5–18 กก.',
-                unsure: '💡 คำแนะนำ: เป็นไปได้แน่นอนค่ะ เพียงคุณแม่ปรับการกินเพิ่มมื้อว่างที่มีโปรตีนและนมจืดอย่างสม่ำเสมอ',
-                disagree: '💡 ความจริงทางการแพทย์: พันธุกรรมเป็นเพียงส่วนหนึ่ง แต่โภชนาการระหว่างตั้งครรภ์คือปัจจัยหลักที่กำหนดน้ำหนักแรกเกิดของลูกค่ะ'
-            }
-        },
-        {
-            id: 'q3',
-            domain: '3. การรับรู้ความรุนแรง (Perceived Severity)',
-            text: 'ทารกแรกเกิดที่มีน้ำหนักตัวน้อย (< 2,500 กรัม) มีความเสี่ยงต่อภาวะตัวเย็น น้ำตาลในเลือดต่ำ หายใจลำบาก และพัฒนาการช้ากว่าเด็กทั่วไป',
-            correct: 'agree',
-            feedback: {
-                agree: '✅ ถูกต้องค่ะ! การป้องกันไม่ให้ลูกน้ำหนักตัวน้อยตั้งแต่อยู่ในครรภ์ จึงเป็นการสร้างต้นทุนชีวิตและสมองที่ดีที่สุดให้ลูก',
-                unsure: '💡 คำแนะนำ: ถูกต้องค่ะ ทารกน้ำหนักตัวน้อยมีไขมันสะสมน้อยและอวัยวะยังเจริญไม่เต็มที่ จึงต้องดูแลเป็นพิเศษหลังคลอด',
-                disagree: '💡 ความจริงทางการแพทย์: ทารกที่ตัวเล็กกว่า 2,500 กรัม ไม่ใช่แค่ "ตัวเล็กแต่แข็งแรง" แต่มีความเสี่ยงต่อภาวะแทรกซ้อนและต้องอยู่ตู้อบสูงกว่าปกติค่ะ'
-            }
-        },
-        {
-            id: 'q4',
-            domain: '4. ความเชื่อดั้งเดิมและอุปสรรค (Cultural Myth)',
-            text: '“ท้องแก่ใกล้คลอด (ไตรมาส 3) ควรกินข้าวและอาหารให้น้อยลง ลูกจะได้ตัวไม่โตเกินไปและคลอดง่ายขึ้น”',
-            correct: 'disagree',
-            feedback: {
-                agree: '💡 ความเชื่อนี้ไม่ถูกต้องและอันตรายค่ะ! ไตรมาสสุดท้ายเป็นช่วงที่ลูกเพิ่มน้ำหนักตัวมากที่สุด การลดอาหารจะทำให้ลูกขาดสารอาหารและเสี่ยง LBW',
-                unsure: '💡 คำแนะนำ: ไม่ควรลดอาหารเด็ดขาดค่ะ การทานอาหารที่มีประโยชน์ช่วยให้แม่มีแรงเบ่งคลอดและลูกแข็งแรงตามเกณฑ์ (2,500–3,500 กรัม)',
-                disagree: '✅ ถูกต้องที่สุดค่ะ! คุณแม่รู้ทันความเชื่อผิดๆ ไตรมาสสุดท้ายต้องทานโปรตีนและพลังงานให้เพียงพอเพื่อสร้างกล้ามเนื้อและสมองลูกค่ะ'
-            }
-        },
-        {
-            id: 'q5',
-            domain: '5. ความเชื่อดั้งเดิมและอุปสรรค (Cultural Myth)',
-            text: '“การกินไข่ต้มหรือเนื้อสัตว์มากๆ จะทำให้แผลฝีเย็บหรือแผลผ่าคลอดหายช้า และกลายเป็นแผลเป็นนูน”',
-            correct: 'disagree',
-            feedback: {
-                agree: '💡 เป็นความเชื่อที่เข้าใจผิดค่ะ! โปรตีนจากไข่และเนื้อสัตว์คือสารอาหารหลักในการสร้างเนื้อเยื่อใหม่ ช่วยให้แผลหายเร็วและป้องกันการติดเชื้อ',
-                unsure: '💡 คำแนะนำ: ไข่และเนื้อสัตว์ไม่ได้ทำให้แผลนูนค่ะ แต่การขาดโปรตีนต่างหากที่ทำให้แผลหายช้าและลูกในครรภ์น้ำหนักน้อย',
-                disagree: '✅ ถูกต้องค่ะ! ไข่ต้มและเนื้อสัตว์ไม่ติดมันเป็นแหล่งโปรตีนชั้นดี ช่วยทั้งบำรุงลูกในครรภ์และช่วยให้แผลหลังคลอดฟื้นตัวไวค่ะ'
-            }
-        },
-        {
-            id: 'q6',
-            domain: '6. ความเชื่อดั้งเดิมและอุปสรรค (Cultural Myth)',
-            text: '“ของหมักดอง ปลาร้าดิบ หรือเครื่องดื่มชูกำลัง ช่วยแก้แพ้ท้องและบำรุงกำลังคุณแม่ตั้งครรภ์ได้ดี”',
-            correct: 'disagree',
-            feedback: {
-                agree: '💡 ไม่แนะนำเด็ดขาดค่ะ! ของหมักดองมีโซเดียมสูงเสี่ยงครรภ์เป็นพิษ ส่วนปลาร้าดิบเสี่ยงพยาธิและติดเชื้อรุนแรง',
-                unsure: '💡 คำแนะนำ: หากแพ้ท้องควรจิบน้ำขิงอุ่นๆ หรือทานผลไม้สดรสเปรี้ยวอมหวานแทนของหมักดองและเครื่องดื่มชูกำลังนะคะ',
-                disagree: '✅ เยี่ยมมากค่ะ! การเลี่ยงของดิบ ของหมักดอง และคาเฟอีน ช่วยปกป้องลูกน้อยจากสารพิษและภาวะหลอดเลือดรัดตัวค่ะ'
-            }
-        },
-        {
-            id: 'q7',
-            domain: '7. การรับรู้ประโยชน์ (Mindful Eating)',
-            text: 'การจดบันทึกอาหารที่กินในแต่ละวัน (Mindful Eating) ช่วยให้คุณแม่รู้ทันว่าวันนี้ขาดสารอาหารหมู่ใด และปรับมื้อถัดไปได้ทัน',
-            correct: 'agree',
-            feedback: {
-                agree: '✅ ใช่เลยค่ะ! การตระหนักรู้และเลือกกินอย่างมีสติทุกมื้อคือหัวใจสำคัญของโครงการแม่รู้ทัน เลือกกิน ลูกแข็งแรง',
-                unsure: '💡 คำแนะนำ: การบันทึกช่วยให้เราเห็นภาพรวมการกินของตัวเองชัดเจนขึ้น ทำให้ไม่เผลอทานแต่แป้งหรือขาดโปรตีนค่ะ',
-                disagree: '💡 ลองบันทึกในเมนู MamaKin ดูนะคะ ใช้เวลาเพียง 30 วินาที แต่ช่วยให้มั่นใจได้ว่าลูกได้รับสารอาหารครบ 5 หมู่ทุกวันค่ะ'
-            }
-        },
-        {
-            id: 'q8',
-            domain: '8. การรับรู้ประโยชน์ (Antenatal Care)',
-            text: 'การชั่งน้ำหนักติดตามสม่ำเสมอและการมาตรวจครรภ์ตามนัดทุกครั้ง ช่วยให้พยาบาลและแพทย์ดูแลป้องกันภาวะทารกน้ำหนักตัวน้อยได้ทันท่วงที',
-            correct: 'agree',
-            feedback: {
-                agree: '✅ ถูกต้องค่ะ! การร่วมมือกันระหว่างคุณแม่และทีมพยาบาลคลินิกฝากครรภ์ รพ.สุรินทร์ จะช่วยให้การตั้งครรภ์ปลอดภัยทั้งแม่และลูกค่ะ',
-                unsure: '💡 คำแนะนำ: การมาตามนัดทุกครั้งช่วยให้ทีมแพทย์ประเมินขนาดมดลูกและอัลตราซาวด์ติดตามน้ำหนักลูกได้อย่างแม่นยำค่ะ',
-                disagree: '💡 ความจริงทางการแพทย์: ภาวะทารกโตช้าในครรภ์มักไม่มีอาการเจ็บปวด การตรวจตามนัดและชั่งน้ำหนักจึงสำคัญที่สุดค่ะ'
-            }
-        }
-    ];
-
-    function populateClinicalForm() {
-        const p = state.profile;
-        document.getElementById('formName').value = p.name;
-        document.getElementById('formAge').value = p.age;
-        document.getElementById('formPhone').value = p.phone;
-        document.getElementById('formPreWeight').value = p.preWeight;
-        document.getElementById('formHeight').value = p.height;
-        document.getElementById('formLMP').value = p.lmp;
-        document.getElementById('formNextAppt').value = p.nextAppt;
-        document.getElementById('formApptTime').value = p.apptTime;
-        document.getElementById('formClinic').value = p.clinic;
-        document.getElementById('formG').value = p.g;
-        document.getElementById('formP').value = p.p;
-        document.getElementById('formA').value = p.a;
-        document.getElementById('formL').value = p.l;
-
-        if (state.apptConfirmed) {
-            const btn = document.getElementById('confirmApptBtn');
-            btn.innerHTML = '✅ ยืนยันนัดแล้ว';
-            btn.classList.add('bg-emerald-50', 'text-emerald-700');
-        }
-        previewClinicalForm();
-    }
-
-    function previewClinicalForm() {
-        const tempPreW = parseFloat(document.getElementById('formPreWeight').value) || 52;
-        const tempH = (parseFloat(document.getElementById('formHeight').value) || 158) / 100;
-        const bmi = +(tempPreW / (tempH * tempH)).toFixed(1);
-
-        let text = '11.5 – 16.0 กก. (0.42 กก./สัปดาห์)';
-        if (bmi < 18.5) text = '12.5 – 18.0 กก. (0.51 กก./สัปดาห์)';
-        else if (bmi >= 25.0 && bmi < 30.0) text = '7.0 – 11.5 กก. (0.28 กก./สัปดาห์)';
-        else if (bmi >= 30.0) text = '5.0 – 9.0 กก. (0.22 กก./สัปดาห์)';
-
-        document.getElementById('formBmiPreview').textContent = `BMI: ${bmi}`;
-        document.getElementById('formIomPreview').textContent = text;
-    }
-
-    function saveClinicalProfile() {
-        state.profile = {
-            ...state.profile,
-            name: document.getElementById('formName').value.trim() || 'คุณแม่สมหญิง ใจดี',
-            age: parseInt(document.getElementById('formAge').value) || 27,
-            phone: document.getElementById('formPhone').value.trim(),
-            preWeight: parseFloat(document.getElementById('formPreWeight').value) || 52.0,
-            height: parseInt(document.getElementById('formHeight').value) || 158,
-            lmp: document.getElementById('formLMP').value,
-            nextAppt: document.getElementById('formNextAppt').value,
-            apptTime: document.getElementById('formApptTime').value || '08:30',
-            clinic: document.getElementById('formClinic').value.trim() || 'คลินิกฝากครรภ์ รพ.สุรินทร์',
-            g: parseInt(document.getElementById('formG').value) || 1,
-            p: parseInt(document.getElementById('formP').value) || 0,
-            a: parseInt(document.getElementById('formA').value) || 0,
-            l: parseInt(document.getElementById('formL').value) || 0
-        };
-
-        state.points += 15;
-        saveState();
-        refreshTopSummaryCard();
-        showToast('บันทึกข้อมูลการตั้งครรภ์เรียบร้อย (+15 คะแนน)');
-    }
-
-    function confirmAncAppointment() {
-        if (state.apptConfirmed) {
-            showToast('คุณแม่ยืนยันการไปตามนัดฝากครรภ์เรียบร้อยแล้วค่ะ');
-            return;
-        }
-        state.apptConfirmed = true;
-        state.points += 20;
-        const btn = document.getElementById('confirmApptBtn');
-        btn.innerHTML = '✅ ยืนยันนัดแล้ว';
-        btn.classList.add('bg-emerald-50', 'text-emerald-700');
-        saveState();
-        refreshTopSummaryCard();
-        showToast('ยืนยันการมาตามนัดฝากครรภ์สำเร็จ (+20 คะแนน)');
-    }
-
-    function renderHbmQuestionnaire() {
-        const answeredCount = Object.keys(state.hbmAnswers).length;
-        const pct = Math.round((answeredCount / hbmQuestionnaire.length) * 100);
-        document.getElementById('hbmScorePill').textContent = `${answeredCount}/${hbmQuestionnaire.length} ข้อ`;
-        document.getElementById('hbmProgressBar').style.width = `${pct}%`;
-
-        const container = document.getElementById('hbmQuestionsList');
-        container.innerHTML = hbmQuestionnaire.map(q => {
-            const ans = state.hbmAnswers[q.id];
-            let feedbackBlock = '';
-            if (ans) {
-                const isRight = ans === q.correct;
-                feedbackBlock = `
-                    <div class="mt-2 p-2.5 rounded-xl text-[11px] leading-relaxed font-body ${isRight ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
-                        ${q.feedback[ans]}
-                    </div>
-                `;
-            }
-
-            return `
-                <div class="p-3 rounded-2xl bg-purple-50/40 border border-purple-100 space-y-2">
-                    <div class="text-[10px] font-bold text-purple-700">${q.domain}</div>
-                    <div class="text-xs font-medium text-gray-800 leading-snug">${q.text}</div>
-                    <div class="grid grid-cols-3 gap-1.5 pt-1">
-                        <button onclick="submitHbmAnswer('${q.id}', 'agree')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold border transition ${ans === 'agree' ? 'bg-purple-700 text-white border-purple-700' : 'bg-white text-gray-700 border-gray-200 hover:bg-purple-50'}">
-                            เห็นด้วย
-                        </button>
-                        <button onclick="submitHbmAnswer('${q.id}', 'unsure')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold border transition ${ans === 'unsure' ? 'bg-purple-700 text-white border-purple-700' : 'bg-white text-gray-700 border-gray-200 hover:bg-purple-50'}">
-                            ไม่แน่ใจ
-                        </button>
-                        <button onclick="submitHbmAnswer('${q.id}', 'disagree')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold border transition ${ans === 'disagree' ? 'bg-purple-700 text-white border-purple-700' : 'bg-white text-gray-700 border-gray-200 hover:bg-purple-50'}">
-                            ไม่เห็นด้วย
-                        </button>
-                    </div>
-                    ${feedbackBlock}
-                </div>
-            `;
-        }).join('');
-    }
-
-    function submitHbmAnswer(qId, choice) {
-        state.hbmAnswers[qId] = choice;
-        const totalAnswered = Object.keys(state.hbmAnswers).length;
-
-        if (totalAnswered === hbmQuestionnaire.length && !state.hbmBonusClaimed) {
-            state.hbmBonusClaimed = true;
-            state.points += 50;
-            showToast('ทำแบบประเมินความเชื่อครบ 8 ข้อ รับโบนัส +50 คะแนน! 🎉');
-        } else {
-            showToast('บันทึกคำตอบเรียบร้อย อ่านคำอธิบายเพิ่มเติมด้านล่างได้เลยค่ะ');
-        }
-
-        saveState();
-        refreshTopSummaryCard();
-        renderHbmQuestionnaire();
-    }
-
-    // =========================================================================
-    // 5. TAB 2: MAMAKIN (MINDFUL EATING, NUTRIENT ANALYZER & ISAN RECIPES)
-    // =========================================================================
-    const foodGroupMeta = {
-        carb: { label: 'ข้าว/แป้ง', energy: 20, protein: 5, iron: 5, calcium: 2 },
-        protein: { label: 'เนื้อสัตว์/ไข่/ตับ', energy: 18, protein: 35, iron: 30, calcium: 5 },
-        milk: { label: 'นมจืด/แคลเซียม', energy: 12, protein: 15, iron: 2, calcium: 40 },
-        veg: { label: 'ผักใบเขียว', energy: 5, protein: 5, iron: 20, calcium: 15 },
-        fruit: { label: 'ผลไม้สด', energy: 10, protein: 2, iron: 8, calcium: 5 }
-    };
-
-    const isanRecipes = [
-        {
-            name: 'ต้มจืดตำลึงหมูสับเต้าหู้ไข่',
-            tag: 'IRON',
-            tagLabel: 'บำรุงเลือด & โปรตีนสูง',
-            kcal: '285 kcal',
-            protein: '22 กรัม',
-            nutrients: 'ธาตุเหล็ก • โฟเลต • โปรตีนย่อยง่าย',
-            tip: 'ใส่ตำลึงยอดอ่อนและเต้าหู้ไข่ ทานคู่ข้าวสวยร้อนๆ ช่วยเพิ่มน้ำหนักลูกและป้องกันซีดได้ดีมาก'
-        },
-        {
-            name: 'ลาบหมูสุกใส่ตับหวาน + ผักสดปลอดสาร',
-            tag: 'IRON',
-            tagLabel: 'ธาตุเหล็กเข้มข้น',
-            kcal: '320 kcal',
-            protein: '28 กรัม',
-            nutrients: 'ธาตุเหล็กฮีม • วิตามินบี 12 • วิตามินซีจากมะนาว',
-            tip: 'รวนหมูสับและตับหมูให้สุก 100% ปรุงรสไม่เค็มจัด บีบมะนาวสดช่วยเพิ่มการดูดซึมธาตุเหล็ก'
-        },
-        {
-            name: 'ไข่ตุ๋นทรงเครื่องนมสดใส่เนื้อปลา',
-            tag: 'PROTEIN',
-            tagLabel: 'เพิ่มน้ำหนักลูกเร่งด่วน',
-            kcal: '260 kcal',
-            protein: '24 กรัม',
-            nutrients: 'โปรตีนสมบูรณ์ • แคลเซียม • โอเมก้า 3',
-            tip: 'ใช้ไข่ไก่ 2 ฟอง ตีผสมนมโคสดรสจืด ใส่เนื้อปลานิลหรือปลาช่อนนึ่งสุก นุ่มละมุนทานง่ายแม้ช่วงเบื่ออาหาร'
-        },
-        {
-            name: 'แกงเลียงกุ้งสดผักรวมพื้นบ้าน',
-            tag: 'PROTEIN',
-            tagLabel: 'แคลเซียม & ใยอาหารสูง',
-            kcal: '240 kcal',
-            protein: '20 กรัม',
-            nutrients: 'โปรตีน • แคลเซียม • เบต้าแคโรทีน',
-            tip: 'ใส่ฟักทอง บวบ ตำลึง ใบแมงลัก และกุ้งสด ช่วยทั้งเพิ่มสารอาหารให้ทารกและลดอาการท้องผูกในคนท้อง'
-        }
-    ];
-
-    function getCurrentDayKey() {
-        const el = document.getElementById('mealLogDate');
-        if (!el.value) el.value = '2026-12-08';
-        return el.value;
-    }
-
-    function ensureDayRecord(dayKey) {
-        if (!state.dailyNutrition[dayKey]) {
-            state.dailyNutrition[dayKey] = {
-                water: 0,
-                supplements: { iron: false, calcium: false },
-                meals: []
-            };
-        }
-        return state.dailyNutrition[dayKey];
-    }
-
-    function selectMealSlot(slotName, btnEl) {
-        state.selectedMealSlot = slotName;
-        document.querySelectorAll('.meal-slot-btn').forEach(b => {
-            b.classList.remove('bg-deepMint', 'text-white', 'font-bold', 'shadow-2xs');
-            b.classList.add('bg-gray-100', 'text-gray-600', 'font-medium');
-        });
-        btnEl.classList.remove('bg-gray-100', 'text-gray-600', 'font-medium');
-        btnEl.classList.add('bg-deepMint', 'text-white', 'font-bold', 'shadow-2xs');
-    }
-
-    function toggleFoodGroupSelection(groupKey, cardEl) {
-        const idx = state.activeFoodGroups.indexOf(groupKey);
-        if (idx >= 0) {
-            state.activeFoodGroups.splice(idx, 1);
-            cardEl.classList.remove('border-teal-500', 'bg-teal-50/90');
-            cardEl.classList.add('border-gray-200', 'bg-gray-50');
-        } else {
-            state.activeFoodGroups.push(groupKey);
-            cardEl.classList.remove('border-gray-200', 'bg-gray-50');
-            cardEl.classList.add('border-teal-500', 'bg-teal-50/90');
-        }
-    }
-
-    function syncFoodGroupButtons() {
-        document.querySelectorAll('.fg-card').forEach(card => {
-            const grp = card.getAttribute('data-group');
-            if (state.activeFoodGroups.includes(grp)) {
-                card.classList.remove('border-gray-200', 'bg-gray-50');
-                card.classList.add('border-teal-500', 'bg-teal-50/90');
-            } else {
-                card.classList.remove('border-teal-500', 'bg-teal-50/90');
-                card.classList.add('border-gray-200', 'bg-gray-50');
-            }
-        });
-    }
-
-    function saveDailyMeal() {
-        if (state.activeFoodGroups.length === 0) {
-            showToast('กรุณาแตะเลือกหมวดอาหารอย่างน้อย 1 หมวดค่ะ');
-            return;
-        }
-        const dayKey = getCurrentDayKey();
-        const record = ensureDayRecord(dayKey);
-        const noteText = document.getElementById('mealNoteInput').value.trim();
-
-        record.meals.push({
-            slot: state.selectedMealSlot,
-            groups: [...state.activeFoodGroups],
-            note: noteText
-        });
-
-        document.getElementById('mealNoteInput').value = '';
-        state.points += 15;
-        saveState();
-        refreshTopSummaryCard();
-        renderMealDashboard();
-        showToast(`บันทึก${state.selectedMealSlot}เรียบร้อย (+15 คะแนน)`);
-    }
-
-    function updateWater(delta) {
-        const dayKey = getCurrentDayKey();
-        const record = ensureDayRecord(dayKey);
-        record.water = Math.max(0, Math.min(12, record.water + delta));
-        if (delta > 0 && record.water === 8) {
-            state.points += 10;
-            showToast('ดื่มน้ำครบ 8 แก้วตามเป้าหมายแล้ว เยี่ยมมากค่ะ (+10 คะแนน)');
-        }
-        saveState();
-        refreshTopSummaryCard();
-        renderMealDashboard();
-    }
-
-    function toggleSupplement(type) {
-        const dayKey = getCurrentDayKey();
-        const record = ensureDayRecord(dayKey);
-        record.supplements[type] = document.getElementById(type === 'iron' ? 'suppIron' : 'suppCalcium').checked;
-        if (record.supplements[type]) {
-            state.points += 5;
-            showToast('บันทึกการทานยาบำรุงครรภ์เรียบร้อย (+5 คะแนน)');
-        }
-        saveState();
-        refreshTopSummaryCard();
-        renderMealDashboard();
-    }
-
-    function renderMealDashboard() {
-        const dayKey = getCurrentDayKey();
-        const record = ensureDayRecord(dayKey);
-
-        // Water UI
-        document.getElementById('waterCountText').textContent = `${record.water} / 8 แก้ว`;
-        let glassesHtml = '';
-        for (let i = 1; i <= 8; i++) {
-            glassesHtml += `<i class="fa-solid fa-droplet ${i <= record.water ? 'text-sky-500' : 'text-gray-200'}"></i>`;
-        }
-        document.getElementById('waterGlassesVisual').innerHTML = glassesHtml;
-
-        // Supplements UI
-        document.getElementById('suppIron').checked = record.supplements.iron;
-        document.getElementById('suppCalcium').checked = record.supplements.calcium;
-
-        // Calculate Nutrient Adequacy
-        let energy = 0, protein = 0, iron = 0, calcium = 0;
-        const coveredGroups = new Set();
-
-        record.meals.forEach(m => {
-            m.groups.forEach(g => {
-                coveredGroups.add(g);
-                const meta = foodGroupMeta[g];
-                if (meta) {
-                    energy += meta.energy;
-                    protein += meta.protein;
-                    iron += meta.iron;
-                    calcium += meta.calcium;
-                }
-            });
-        });
-
-        if (record.supplements.iron) iron += 35;
-        if (record.supplements.calcium) calcium += 35;
-
-        energy = Math.min(100, energy);
-        protein = Math.min(100, protein);
-        iron = Math.min(100, iron);
-        calcium = Math.min(100, calcium);
-
-        document.getElementById('dailyMealSummaryBadge').textContent = `บันทึกแล้ว ${record.meals.length} มื้อ (${coveredGroups.size}/5 หมู่)`;
-        document.getElementById('nutrEnergyPct').textContent = `${energy}%`;
-        document.getElementById('nutrEnergyBar').style.width = `${energy}%`;
-        document.getElementById('nutrProteinPct').textContent = `${protein}%`;
-        document.getElementById('nutrProteinBar').style.width = `${protein}%`;
-        document.getElementById('nutrIronPct').textContent = `${iron}%`;
-        document.getElementById('nutrIronBar').style.width = `${iron}%`;
-        document.getElementById('nutrCalciumPct').textContent = `${calcium}%`;
-        document.getElementById('nutrCalciumBar').style.width = `${calcium}%`;
-
-        // Personalized Mindful Eating Advice
-        const feedbackEl = document.getElementById('mindfulFeedbackBox');
-        if (record.meals.length === 0) {
-            feedbackEl.innerHTML = 'วันนี้ยังไม่มีรายการอาหารที่บันทึกค่ะ ลองเลือกมื้อเช้าหรือมื้อกลางวันด้านบนเพื่อประเมินสารอาหารให้ลูกน้อยกันนะคะ 🌸';
-        } else if (protein < 60) {
-            feedbackEl.innerHTML = '⚠️ <strong>คำแนะนำ Mindful Eating:</strong> วันนี้ปริมาณ <strong>โปรตีน</strong> ยังน้อยกว่าเป้าหมาย มื้อถัดไปแนะนำเพิ่ม <strong>ไข่ต้ม 1–2 ฟอง เนื้อปลา หรือเต้าหู้</strong> เพื่อช่วยเพิ่มน้ำหนักทารกในครรภ์นะคะ';
-        } else if (!coveredGroups.has('fruit') || !coveredGroups.has('milk')) {
-            const missing = [];
-            if (!coveredGroups.has('milk')) missing.push('นมจืด');
-            if (!coveredGroups.has('fruit')) missing.push('ผลไม้สด');
-            feedbackEl.innerHTML = `👍 <strong>โปรตีนและพลังงานดีมากค่ะ!</strong> วันนี้คุณแม่ทานได้ ${coveredGroups.size}/5 หมู่แล้ว ลองเสริม <strong>${missing.join(' และ ')}</strong> ในมื้อว่างเพื่อให้ครบ 5 หมู่สมบูรณ์แบบค่ะ`;
-        } else {
-            feedbackEl.innerHTML = '🌟 <strong>ยอดเยี่ยมมากค่ะคุณแม่!</strong> วันนี้คุณแม่เลือกกินอย่างมีสติครบทั้ง 5 หมู่ สารอาหารโปรตีน ธาตุเหล็ก และแคลเซียมเพียงพอต่อการเติบโตของลูกน้อยอย่างเต็มที่ค่ะ';
-        }
-
-        // Logged Meals List
-        const listEl = document.getElementById('todayMealsHistoryList');
-        listEl.innerHTML = record.meals.map((m, i) => `
-            <div class="bg-white/95 px-3 py-2 rounded-xl border border-teal-100 flex items-center justify-between text-[11px]">
+    <!-- ==================== 3. มุมมองคุณแม่ตั้งครรภ์ (MAMA VIEW - ค่าเริ่มต้น) ==================== -->
+    <div id="mama-view" class="max-w-md w-full mx-auto flex-1 flex flex-col bg-[#FFFDF9] shadow-lg min-h-screen">
+        
+        <!-- Header สถาบัน -->
+        <div class="bg-white px-4 py-3 border-b border-pink-100 flex items-center justify-between sticky top-0 z-30">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">รพ.</div>
                 <div>
-                    <span class="font-bold text-deepMint">${m.slot}:</span>
-                    <span class="text-gray-700">${m.groups.map(g => foodGroupMeta[g]?.label).join(', ')}</span>
-                    ${m.note ? `<div class="text-[10px] text-gray-500">เมนู: ${m.note}</div>` : ''}
+                    <h1 class="text-sm font-bold text-pink-700 leading-tight">แม่รู้ทัน เลือกกิน ลูกแข็งแรง</h1>
+                    <p class="text-[10px] text-slate-500">รพ.สุรินทร์ • ม.ราชภัฏนครราชสีมา</p>
                 </div>
-                <button onclick="deleteMealItem('${dayKey}', ${i})" class="text-gray-300 hover:text-rose-500 p-1"><i class="fa-solid fa-trash-can"></i></button>
             </div>
-        `).join('');
-    }
+            <div class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">
+                ⭐ <span id="mama-points">120</span> แต้ม
+            </div>
+        </div>
 
-    function deleteMealItem(dayKey, idx) {
-        state.dailyNutrition[dayKey].meals.splice(idx, 1);
-        saveState();
-        renderMealDashboard();
-        showToast('ลบรายการอาหารแล้ว');
-    }
-
-    function renderRecipeCards() {
-        const filter = document.getElementById('recipeFilter').value;
-        const container = document.getElementById('recipeCardsContainer');
-        const items = isanRecipes.filter(r => filter === 'ALL' || r.tag === filter);
-
-        container.innerHTML = items.map(r => `
-            <div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-100 space-y-1.5 text-xs">
-                <div class="flex items-start justify-between gap-2">
-                    <div class="font-bold text-gray-800">${r.name}</div>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-deepAmber border border-amber-200 shrink-0">${r.tagLabel}</span>
+        <!-- การ์ดสรุปข้อมูลการตั้งครรภ์ (Top Dashboard) -->
+        <div class="p-4">
+            <div class="bg-gradient-to-br from-pink-500 to-rose-500 rounded-3xl p-5 text-white shadow-md">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs text-pink-100">สวัสดีค่ะ คุณแม่</p>
+                        <h2 id="display-name" class="text-lg font-bold">คุณแม่สุรินทร์ รักลูก</h2>
+                    </div>
+                    <span class="bg-white/20 backdrop-blur-sm text-xs px-3 py-1 rounded-full font-medium">
+                        ครรภ์ที่ <span id="display-g">1</span>
+                    </span>
                 </div>
-                <div class="flex items-center gap-3 text-[11px] text-teal-800 font-semibold">
-                    <span>🔥 ${r.kcal}</span>
-                    <span>🥩 โปรตีน ${r.protein}</span>
+                
+                <div class="grid grid-cols-2 gap-3 my-4 bg-white/15 rounded-2xl p-3">
+                    <div>
+                        <p class="text-[11px] text-pink-100">อายุครรภ์ปัจจุบัน</p>
+                        <p id="display-ga" class="text-base font-bold">24 สัปดาห์ 3 วัน</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-pink-100">กำหนดคลอด (EDC)</p>
+                        <p id="display-edc" class="text-base font-bold">26 มี.ค. 2570</p>
+                    </div>
                 </div>
-                <div class="text-[10px] text-amber-800 font-medium">สารอาหารเด่น: ${r.nutrients}</div>
-                <p class="text-[11px] text-gray-600 font-body leading-snug pt-0.5">💡 ${r.tip}</p>
+
+                <div class="bg-white text-slate-700 rounded-2xl p-3 text-xs space-y-1.5">
+                    <p class="font-semibold text-pink-700">👶 พัฒนาการลูกน้อย: <span class="font-normal text-slate-600">กำลังสร้างกล้ามเนื้อและสะสมไขมัน ต้องการโปรตีนสูง</span></p>
+                    <p class="font-semibold text-emerald-700">🥗 โฟกัสการกิน: <span class="font-normal text-slate-600">เน้นไข่ต้มวันละ 1-2 ฟอง นมจืด และผักใบเขียว</span></p>
+                </div>
             </div>
-        `).join('');
-    }
+        </div>
 
-    // =========================================================================
-    // 6. TAB 3: MAMAGROW (CUSTOM INTERACTIVE SVG WEIGHT CHART & LBW ESTIMATOR)
-    // =========================================================================
-    function renderGrowTab() {
-        const m = computeClinicalMetrics();
-        document.getElementById('growIomTag').textContent = `BMI ${m.bmi} • เป้า ${m.iomMin}–${m.iomMax} กก.`;
-
-        if (!document.getElementById('growWeekInput').value) {
-            document.getElementById('growWeekInput').value = m.gaWeeks;
-        }
-        if (!document.getElementById('growWeightInput').value) {
-            document.getElementById('growWeightInput').value = m.currentWeight;
-        }
-
-        renderSvgWeightChart(m);
-        updateLbwAssessmentBox(m);
-        renderWeightHistoryTable();
-    }
-
-    function recordWeightEntry() {
-        const week = parseInt(document.getElementById('growWeekInput').value);
-        const weight = parseFloat(document.getElementById('growWeightInput').value);
-
-        if (!week || week < 1 || week > 42 || !weight || weight < 30 || weight > 150) {
-            showToast('กรุณากรอกอายุครรภ์ (1–42 สัปดาห์) และน้ำหนักให้ถูกต้อง');
-            return;
-        }
-
-        const existingIdx = state.weightHistory.findIndex(item => item.week === week);
-        if (existingIdx >= 0) {
-            state.weightHistory[existingIdx].weight = weight;
-        } else {
-            state.weightHistory.push({ week, weight });
-        }
-        state.weightHistory.sort((a, b) => a.week - b.week);
-
-        state.points += 15;
-        saveState();
-        refreshTopSummaryCard();
-        renderGrowTab();
-        showToast('บันทึกน้ำหนักและอัปเดตกราฟเรียบร้อย (+15 คะแนน)');
-    }
-
-    function deleteWeightEntry(week) {
-        if (state.weightHistory.length <= 1) {
-            showToast('ต้องมีข้อมูลน้ำหนักอย่างน้อย 1 จุดบนกราฟค่ะ');
-            return;
-        }
-        state.weightHistory = state.weightHistory.filter(w => w.week !== week);
-        saveState();
-        refreshTopSummaryCard();
-        renderGrowTab();
-        showToast('ลบข้อมูลน้ำหนักสัปดาห์ที่ ' + week + ' แล้ว');
-    }
-
-    function renderSvgWeightChart(m) {
-        const container = document.getElementById('svgWeightChartContainer');
-        const preW = state.profile.preWeight;
-
-        // SVG Coordinate System
-        const W = 420;
-        const H = 210;
-        const padL = 36;
-        const padR = 16;
-        const padT = 16;
-        const padB = 28;
-        const plotW = W - padL - padR;
-        const plotH = H - padT - padB;
-
-        const maxGainY = Math.max(20, Math.ceil(m.iomMax + 3));
-        const minGainY = -2;
-
-        const mapX = (week) => padL + (week / 40) * plotW;
-        const mapY = (gain) => padT + plotH - ((gain - minGainY) / (maxGainY - minGainY)) * plotH;
-
-        // IOM Target Zone Polygon Points (0w -> 13w -> 40w)
-        const p0 = `${mapX(0)},${mapY(0)}`;
-        const p13Max = `${mapX(13)},${mapY(2.0)}`;
-        const p40Max = `${mapX(40)},${mapY(m.iomMax)}`;
-        const p40Min = `${mapX(40)},${mapY(m.iomMin)}`;
-        const p13Min = `${mapX(13)},${mapY(0.5)}`;
-
-        const polygonPoints = `${p0} ${p13Max} ${p40Max} ${p40Min} ${p13Min}`;
-
-        // Mother's Actual Weight Gain Points
-        const sorted = [...state.weightHistory].sort((a, b) => a.week - b.week);
-        const motherCoords = sorted.map(item => ({
-            week: item.week,
-            gain: +(item.weight - preW).toFixed(1),
-            x: mapX(item.week),
-            y: mapY(item.weight - preW)
-        }));
-
-        const polylinePoints = motherCoords.map(pt => `${pt.x},${pt.y}`).join(' ');
-
-        // Grid lines for Y-axis
-        const yTicks = [0, 5, 10, 15, 20].filter(v => v <= maxGainY);
-        const yGridSvg = yTicks.map(val => {
-            const y = mapY(val);
-            return `
-                <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
-                <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#64748B">+${val}</text>
-            `;
-        }).join('');
-
-        // X-axis ticks
-        const xTicks = [0, 10, 20, 30, 40];
-        const xGridSvg = xTicks.map(wk => {
-            const x = mapX(wk);
-            return `
-                <line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#F1F5F9" stroke-width="1"/>
-                <text x="${x}" y="${H - 10}" text-anchor="middle" font-size="9" fill="#64748B">${wk}w</text>
-            `;
-        }).join('');
-
-        // Mother Data Dots & Labels
-        const dotsSvg = motherCoords.map(pt => `
-            <circle cx="${pt.x}" cy="${pt.y}" r="4.5" fill="#C2185B" stroke="#FFFFFF" stroke-width="1.5"/>
-            <text x="${pt.x}" y="${pt.y - 8}" text-anchor="middle" font-size="9" font-weight="bold" fill="#880E4F">${pt.gain >= 0 ? '+' : ''}${pt.gain}</text>
-        `).join('');
-
-        container.innerHTML = `
-            <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto select-none">
-                ${yGridSvg}
-                ${xGridSvg}
-                <!-- IOM Shaded Safe Zone -->
-                <polygon points="${polygonPoints}" fill="#B2DFDB" fill-opacity="0.45" />
-                <polyline points="${p0} ${p13Max} ${p40Max}" fill="none" stroke="#00897B" stroke-width="1.2" stroke-dasharray="4,3" />
-                <polyline points="${p0} ${p13Min} ${p40Min}" fill="none" stroke="#00695C" stroke-width="1.5" stroke-dasharray="4,3" />
-                <text x="${mapX(36)}" y="${mapY(m.iomMin) + 11}" text-anchor="end" font-size="8" fill="#00695C" font-weight="bold">เส้นขั้นต่ำป้องกัน LBW</text>
-
-                <!-- Mother Weight Gain Trajectory -->
-                <polyline points="${polylinePoints}" fill="none" stroke="#C2185B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                ${dotsSvg}
-            </svg>
-        `;
-    }
-
-    function updateLbwAssessmentBox(m) {
-        const card = document.getElementById('lbwRiskCard');
-        const title = document.getElementById('efwEstimateTitle');
-        const badge = document.getElementById('lbwRiskBadge');
-        const text = document.getElementById('lbwHbmActionText');
-
-        title.textContent = `คาดการณ์น้ำหนักทารก (GA ${m.gaWeeks}w): ~${m.baseEfw.toLocaleString()} กรัม (P${m.percentile})`;
-
-        if (m.lbwRisk === 'HIGH') {
-            card.className = 'rounded-2xl p-3.5 bg-rose-50 border border-rose-200 space-y-2';
-            badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-600 text-white shrink-0';
-            badge.textContent = '⚠️ เสี่ยงสูง LBW';
-            text.innerHTML = `<strong>1. การรับรู้โอกาสเสี่ยง:</strong> น้ำหนักคุณแม่เพิ่ม <strong>+${m.weightGain} กก.</strong> (ต่ำกว่าเกณฑ์ขั้นต่ำ +${m.expectedMinAtWeek} กก.) ส่งผลให้ลูกเสี่ยงน้ำหนักตัวน้อยกว่า 2,500 กรัม<br><strong>2. แนวทางแก้ไขเร่งด่วน:</strong> เพิ่มอาหารว่างระหว่างมื้อวันละ 2 ครั้ง เช่น <strong>ไข่ต้ม 2 ฟอง + นมจืด 2–3 แก้ว/วัน</strong> และปรึกษาพยาบาลคลินิกฝากครรภ์ค่ะ`;
-        } else if (m.lbwRisk === 'WATCH') {
-            card.className = 'rounded-2xl p-3.5 bg-amber-50 border border-amber-200 space-y-2';
-            badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500 text-white shrink-0';
-            badge.textContent = '⚡ เฝ้าระวัง';
-            text.innerHTML = `น้ำหนักคุณแม่เพิ่ม <strong>+${m.weightGain} กก.</strong> ใกล้เคียงเส้นขั้นต่ำ (+${m.expectedMinAtWeek} กก.) แนะนำให้เพิ่มโปรตีนมื้อเย็นและดื่มนมจืดเสริมอีกวันละ 1 แก้ว เพื่อดึงกราฟเข้าสู่โซนปลอดภัยนะคะ`;
-        } else {
-            card.className = 'rounded-2xl p-3.5 bg-emerald-50 border border-emerald-200 space-y-2';
-            badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white shrink-0';
-            badge.textContent = '✅ ปกติตามเกณฑ์';
-            text.innerHTML = `น้ำหนักคุณแม่เพิ่ม <strong>+${m.weightGain} กก.</strong> อยู่ในช่วงเป้าหมายที่เหมาะสม (+${m.expectedMinAtWeek} ถึง +${m.expectedMaxAtWeek} กก.) ช่วยลดความเสี่ยงภาวะทารกแรกเกิดน้ำหนักตัวน้อย (LBW) ได้อย่างยอดเยี่ยมค่ะ`;
-        }
-    }
-
-    function renderWeightHistoryTable() {
-        const preW = state.profile.preWeight;
-        const tbody = document.getElementById('weightHistoryTbody');
-        const sorted = [...state.weightHistory].sort((a, b) => b.week - a.week);
-
-        tbody.innerHTML = sorted.map(row => {
-            const diff = +(row.weight - preW).toFixed(1);
-            return `
-                <tr>
-                    <td class="py-2 px-3 font-semibold text-gray-800">สัปดาห์ที่ ${row.week}</td>
-                    <td class="py-2 px-3 text-gray-700">${row.weight.toFixed(1)} กก.</td>
-                    <td class="py-2 px-3 font-bold ${diff >= 0 ? 'text-deepMint' : 'text-rose-600'}">${diff >= 0 ? '+' : ''}${diff} กก.</td>
-                    <td class="py-2 px-3 text-right">
-                        <button onclick="deleteWeightEntry(${row.week})" class="text-gray-400 hover:text-rose-600"><i class="fa-solid fa-trash-can"></i></button>
-                    </td>
-                </tr>
-            `;
-        }).join('');
-    }
-
-    // =========================================================================
-    // 7. TAB 4: MAMAFACT (SUB-VIEWS, KICK COUNTER & HEALTH BOOK)
-    // =========================================================================
-    function switchFactSubView(subKey, btnEl) {
-        document.querySelectorAll('.fact-sub-view').forEach(el => el.classList.add('hidden'));
-        document.getElementById(`fact-sub-${subKey}`).classList.remove('hidden');
-
-        document.querySelectorAll('.fact-pill-btn').forEach(b => {
-            b.classList.remove('bg-deepBlue', 'text-white', 'font-bold');
-            b.classList.add('bg-white', 'border', 'border-gray-200', 'text-gray-700', 'font-medium');
-        });
-        btnEl.classList.remove('bg-white', 'border', 'border-gray-200', 'text-gray-700', 'font-medium');
-        btnEl.classList.add('bg-deepBlue', 'text-white', 'font-bold');
-
-        if (subKey === 'book') renderPersonalHealthBook();
-    }
-
-    function incrementFetalKick() {
-        state.kickCount += 1;
-        document.getElementById('kickCountBadge').textContent = `${state.kickCount} ครั้ง`;
-        if (state.kickCount === 10) {
-            state.points += 10;
-            refreshTopSummaryCard();
-            showToast('ลูกดิ้นครบ 10 ครั้งตามเกณฑ์แล้ว แข็งแรงมากค่ะ (+10 คะแนน)');
-        }
-        saveState();
-    }
-
-    function resetFetalKick() {
-        state.kickCount = 0;
-        document.getElementById('kickCountBadge').textContent = '0 ครั้ง';
-        saveState();
-        showToast('รีเซ็ตตัวนับลูกดิ้นแล้ว');
-    }
-
-    function renderPersonalHealthBook() {
-        const m = computeClinicalMetrics();
-        const p = state.profile;
-        const hbmAnswered = Object.keys(state.hbmAnswers).length;
-        const dayRecord = ensureDayRecord(getCurrentDayKey());
-
-        document.getElementById('personalHealthBookSummary').innerHTML = `
-            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100 space-y-1">
-                <div class="font-bold text-deepBlue">ข้อมูลทางคลินิก (ANC Profile)</div>
-                <div>• ชื่อ: <strong>${p.name}</strong> (${p.hn}) | ประวัติ: G${p.g} P${p.p} A${p.a} L${p.l}</div>
-                <div>• อายุครรภ์: <strong>${m.gaWeeks} สัปดาห์ ${m.gaDays} วัน</strong> | กำหนดคลอด: ${formatThaiDate(m.edcDate)}</div>
-                <div>• BMI ก่อนตั้งครรภ์: <strong>${m.bmi}</strong> (${m.bmiCat}) | เป้าหมายน้ำหนักเพิ่ม: ${m.iomMin}–${m.iomMax} กก.</div>
-            </div>
-
-            <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100 space-y-1">
-                <div class="font-bold text-purple-900">ผลประเมินการรับรู้ความเชื่อด้านสุขภาพ (HBM)</div>
-                <div>• ความก้าวหน้าแบบประเมิน: <strong>${hbmAnswered}/${hbmQuestionnaire.length} ข้อ</strong></div>
-                <div>• ระดับความตระหนักรู้ป้องกันภาวะ LBW: <strong>${hbmAnswered >= 6 ? 'ระดับสูง (เข้าใจถูกต้อง)' : 'อยู่ระหว่างการประเมิน'}</strong></div>
-            </div>
-
-            <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-100 space-y-1">
-                <div class="font-bold text-deepMint">สรุปพฤติกรรม Mindful Eating & การเติบโต</div>
-                <div>• บันทึกมื้ออาหารวันนี้: <strong>${dayRecord.meals.length} มื้อ</strong> | ดื่มน้ำ: <strong>${dayRecord.water}/8 แก้ว</strong></div>
-                <div>• น้ำหนักปัจจุบัน: <strong>${m.currentWeight} กก.</strong> (เพิ่มสะสม <strong>+${m.weightGain} กก.</strong>)</div>
-                <div>• คาดการณ์น้ำหนักทารก: <strong>~${m.baseEfw.toLocaleString()} กรัม</strong> (${m.lbwRisk === 'NORMAL' ? 'ปกติตามเกณฑ์' : 'ต้องเฝ้าระวัง LBW'})</div>
-            </div>
-        `;
-    }
-
-    // =========================================================================
-    // 8. ADMIN & RESEARCHER DASHBOARD + REAL UTF-8 BOM CSV EXPORT
-    // =========================================================================
-    const sampleSurinCohort = [
-        { hn: 'HN-69002', name: 'นางสาวมาริสา รักลูก', age: 22, ga: '31w 2d', gaWeeks: 31, gpal: 'G1P0A0L0', preBmi: 17.6, bmiCat: 'ผอม', gain: 5.4, risk: 'RISK', hbmScore: '5/8', mealDays: 18, points: 110, lastMeal: 'ข้าวเหนียว + ส้มตำปลาร้าสุก' },
-        { hn: 'HN-69003', name: 'นางกัญญา พงษ์สุรินทร์', age: 30, ga: '25w 4d', gaWeeks: 25, gpal: 'G2P1A0L1', preBmi: 21.4, bmiCat: 'ปกติ', gain: 6.8, risk: 'NORMAL', hbmScore: '8/8', mealDays: 24, points: 230, lastMeal: 'ต้มจืดตำลึงหมูสับ + นมจืด' },
-        { hn: 'HN-69004', name: 'นางสาวสุดาพร แสงทอง', age: 19, ga: '34w 0d', gaWeeks: 34, gpal: 'G1P0A0L0', preBmi: 18.1, bmiCat: 'ผอม', gain: 6.2, risk: 'RISK', hbmScore: '4/8', mealDays: 12, points: 85, lastMeal: 'ก๋วยเตี๋ยวเส้นเล็กหมู' },
-        { hn: 'HN-69005', name: 'นางวาสนา เจริญสุข', age: 33, ga: '21w 1d', gaWeeks: 21, gpal: 'G3P2A0L2', preBmi: 24.2, bmiCat: 'ปกติ', gain: 4.9, risk: 'NORMAL', hbmScore: '7/8', mealDays: 20, points: 190, lastMeal: 'แกงเลียงกุ้งสด + ไข่ต้ม 2 ฟอง' },
-        { hn: 'HN-69006', name: 'นางสาวอรทัย ใจมั่น', age: 26, ga: '29w 5d', gaWeeks: 29, gpal: 'G1P0A0L0', preBmi: 19.2, bmiCat: 'ปกติ', gain: 5.5, risk: 'RISK', hbmScore: '6/8', mealDays: 15, points: 130, lastMeal: 'ข้าวสวย + ไข่เจียว' }
-    ];
-
-    function getFullCohortList() {
-        const m = computeClinicalMetrics();
-        const p = state.profile;
-        const activeUserRow = {
-            hn: p.hn || 'HN-69001',
-            name: p.name + ' (เคสปัจจุบัน)',
-            age: p.age,
-            ga: `${m.gaWeeks}w ${m.gaDays}d`,
-            gaWeeks: m.gaWeeks,
-            gpal: `G${p.g}P${p.p}A${p.a}L${p.l}`,
-            preBmi: m.bmi,
-            bmiCat: m.bmiCat.split(' ')[0],
-            gain: m.weightGain,
-            risk: m.lbwRisk === 'NORMAL' ? 'NORMAL' : 'RISK',
-            hbmScore: `${Object.keys(state.hbmAnswers).length}/8`,
-            mealDays: 26,
-            points: state.points,
-            lastMeal: 'ข้าวต้มหมูสับตำลึง + ปลานิลนึ่ง'
-        };
-        return [activeUserRow, ...sampleSurinCohort];
-    }
-
-    function renderAdminCohortTable() {
-        const search = (document.getElementById('adminSearchInput').value || '').toLowerCase();
-        const riskFilter = document.getElementById('adminRiskSelect').value;
-        const cohort = getFullCohortList();
-
-        const filtered = cohort.filter(row => {
-            const matchText = row.name.toLowerCase().includes(search) || row.hn.toLowerCase().includes(search);
-            const matchRisk = riskFilter === 'ALL' || row.risk === riskFilter;
-            return matchText && matchRisk;
-        });
-
-        const tbody = document.getElementById('adminTableBody');
-        tbody.innerHTML = filtered.map(row => {
-            const isRisk = row.risk === 'RISK';
-            return `
-                <tr class="${isRisk ? 'bg-rose-50/40' : 'hover:bg-slate-50'} transition">
-                    <td class="py-3 px-4">
-                        <div class="font-bold text-slate-800">${row.name}</div>
-                        <div class="text-[10px] font-mono text-slate-400">${row.hn} • อายุ ${row.age} ปี (${row.gpal})</div>
-                    </td>
-                    <td class="py-3 px-3 font-semibold text-slate-700">${row.ga}</td>
-                    <td class="py-3 px-3">
-                        <span class="font-semibold">${row.preBmi}</span>
-                        <span class="text-[10px] text-slate-500 block">${row.bmiCat}</span>
-                    </td>
-                    <td class="py-3 px-3 font-bold ${isRisk ? 'text-rose-600' : 'text-emerald-700'}">
-                        ${row.gain >= 0 ? '+' : ''}${row.gain} กก.
-                    </td>
-                    <td class="py-3 px-3 font-semibold text-purple-700">${row.hbmScore}</td>
-                    <td class="py-3 px-3">
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isRisk ? 'bg-rose-600 text-white' : 'bg-emerald-100 text-emerald-800'}">
-                            ${isRisk ? '⚠️ เสี่ยง LBW' : '✅ ปกติ'}
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 text-right">
-                        <button onclick="openCaseDetailModal('${row.hn}')" class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-deepMint font-bold text-[11px] transition">
-                            ดูเคส / ส่ง LINE
+        <!-- พื้นที่เนื้อหาแต่ละเมนู (สลับตามปุ่ม Rich Menu หรือแท็บด้านล่าง) -->
+        <div class="px-4 pb-24 flex-1">
+            
+            <!-- TAB 1: MamaCheck -->
+            <div id="tab-check" class="tab-content active space-y-4">
+                <div class="bg-white p-4 rounded-2xl border border-pink-100 shadow-sm">
+                    <h3 class="font-bold text-pink-700 mb-3 flex items-center gap-2">📋 ข้อมูลการตั้งครรภ์ของฉัน (MamaCheck)</h3>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <label class="text-xs text-slate-500">ชื่อ-นามสกุล คุณแม่</label>
+                            <input type="text" id="input-name" value="คุณแม่สุรินทร์ รักลูก" class="w-full border border-slate-200 rounded-xl px-3 py-2 mt-1">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs text-slate-500">น้ำหนักก่อนท้อง (กก.)</label>
+                                <input type="number" id="input-pre-weight" value="48" class="w-full border border-slate-200 rounded-xl px-3 py-2 mt-1">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-500">ส่วนสูง (ซม.)</label>
+                                <input type="number" id="input-height" value="158" class="w-full border border-slate-200 rounded-xl px-3 py-2 mt-1">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs text-slate-500">ครรภ์ที่ (G)</label>
+                                <input type="number" id="input-g" value="1" class="w-full border border-slate-200 rounded-xl px-3 py-2 mt-1">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-500">วันนัดฝากครรภ์ถัดไป</label>
+                                <input type="date" id="input-next-anc" value="2026-12-22" class="w-full border border-slate-200 rounded-xl px-3 py-2 mt-1">
+                            </div>
+                        </div>
+                        <button onclick="saveMamaProfile()" class="w-full bg-pink-600 text-white font-semibold py-2.5 rounded-xl shadow-sm">
+                            บันทึกข้อมูลและอัปเดต BMI
                         </button>
-                    </td>
-                </tr>
-            `;
-        }).join('');
-    }
+                    </div>
+                </div>
 
-    function openCaseDetailModal(hn) {
-        const row = getFullCohortList().find(r => r.hn === hn);
-        if (!row) return;
-
-        document.getElementById('modalCaseTitle').textContent = `${row.name} (${row.hn})`;
-        document.getElementById('modalCaseBody').innerHTML = `
-            <div class="p-3 rounded-xl bg-slate-50 space-y-1.5">
-                <div><strong>อายุครรภ์:</strong> ${row.ga} | <strong>ประวัติ:</strong> ${row.gpal}</div>
-                <div><strong>Pre-pregnancy BMI:</strong> ${row.preBmi} (${row.bmiCat})</div>
-                <div><strong>น้ำหนักเพิ่มสะสม:</strong> ${row.gain >= 0 ? '+' : ''}${row.gain} กก.</div>
-                <div><strong>บันทึกอาหารล่าสุด:</strong> ${row.lastMeal}</div>
-                <div><strong>คะแนนความเชื่อ HBM:</strong> ${row.hbmScore} | <strong>คะแนนความตั้งใจ:</strong> ${row.points} แต้ม</div>
+                <!-- แบบประเมินความเชื่อด้านอาหาร (Health Beliefs) -->
+                <div class="bg-pink-50/70 p-4 rounded-2xl border border-pink-100">
+                    <h3 class="font-bold text-slate-800 text-sm mb-2">💡 เช็กความเชื่อเรื่องอาหารคนท้อง (รับ +20 แต้ม)</h3>
+                    <p class="text-xs text-slate-600 mb-3">"ไตรมาสสุดท้ายควรกินให้น้อยลง กลัวลูกตัวใหญ่เกินไปจนคลอดยาก" คุณแม่เห็นด้วยหรือไม่?</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="answerBelief(false)" class="bg-white border border-pink-200 text-xs py-2 rounded-xl font-medium hover:bg-pink-100">เห็นด้วย</button>
+                        <button onclick="answerBelief(true)" class="bg-white border border-emerald-200 text-xs py-2 rounded-xl font-medium hover:bg-emerald-100">ไม่เห็นด้วย</button>
+                    </div>
+                    <p id="belief-feedback" class="hidden mt-3 text-xs p-3 rounded-xl bg-white text-slate-700 border border-pink-200"></p>
+                </div>
             </div>
-            <p class="text-[11px] text-slate-500 pt-1">
-                * พยาบาลสามารถส่งการ์ด Flex Message แนะนำโภชนาการเพิ่มโปรตีนเฉพาะบุคคลไปยัง LINE ของคุณแม่ได้ทันที
-            </p>
-        `;
 
-        const sendBtn = document.getElementById('modalSendLineBtn');
-        sendBtn.onclick = () => {
-            closeCaseModal();
-            showToast(`ส่งการ์ดโภชนาการติดตามเคสไปยัง LINE ของ ${row.name} เรียบร้อยแล้ว`);
-        };
+            <!-- TAB 2: MamaKin -->
+            <div id="tab-kin" class="tab-content space-y-4">
+                <div class="bg-white p-4 rounded-2xl border border-teal-100 shadow-sm">
+                    <h3 class="font-bold text-teal-700 mb-1">🥗 วันนี้กินอะไรดี (Mindful Eating)</h3>
+                    <p class="text-xs text-slate-500 mb-3">ติ๊กเลือกหมวดอาหารที่คุณแม่ทานในวันนี้เพื่อประเมินสารอาหาร</p>
+                    
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-center justify-between p-3 bg-teal-50/50 rounded-xl border border-teal-100 cursor-pointer">
+                            <span>🥚 โปรตีน (ไข่ต้ม / เนื้อสัตว์ / ปลา / เต้าหู้)</span>
+                            <input type="checkbox" class="food-check w-5 h-5 accent-teal-600" checked>
+                        </label>
+                        <label class="flex items-center justify-between p-3 bg-teal-50/50 rounded-xl border border-teal-100 cursor-pointer">
+                            <span>🥛 นมจืด / แคลเซียม (วันละ 2 แก้ว)</span>
+                            <input type="checkbox" class="food-check w-5 h-5 accent-teal-600" checked>
+                        </label>
+                        <label class="flex items-center justify-between p-3 bg-teal-50/50 rounded-xl border border-teal-100 cursor-pointer">
+                            <span>🍚 ข้าวแป้ง (ข้าวกล้อง / ข้าวเหนียวพอเหมาะ)</span>
+                            <input type="checkbox" class="food-check w-5 h-5 accent-teal-600" checked>
+                        </label>
+                        <label class="flex items-center justify-between p-3 bg-teal-50/50 rounded-xl border border-teal-100 cursor-pointer">
+                            <span>🥬 ผักใบเขียว (ตำลึง / คะน้า / บรอกโคลี)</span>
+                            <input type="checkbox" class="food-check w-5 h-5 accent-teal-600">
+                        </label>
+                        <label class="flex items-center justify-between p-3 bg-teal-50/50 rounded-xl border border-teal-100 cursor-pointer">
+                            <span>🍌 ผลไม้สดไม่หวานจัด (กล้วย / ฝรั่ง / ส้ม)</span>
+                            <input type="checkbox" class="food-check w-5 h-5 accent-teal-600">
+                        </label>
+                    </div>
 
-        document.getElementById('caseDetailModal').classList.remove('hidden');
-    }
+                    <button onclick="evaluateNutrition()" class="w-full mt-4 bg-teal-600 text-white font-semibold py-2.5 rounded-xl shadow-sm">
+                        ประเมินโภชนาการวันนี้ (+15 แต้ม)
+                    </button>
+                    <div id="nutrition-result" class="hidden mt-3 p-3 rounded-xl bg-teal-50 text-teal-800 text-xs border border-teal-200"></div>
+                </div>
+            </div>
 
-    function closeCaseModal() {
-        document.getElementById('caseDetailModal').classList.add('hidden');
-    }
+            <!-- TAB 3: MamaGrow -->
+            <div id="tab-grow" class="tab-content space-y-4">
+                <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm">
+                    <h3 class="font-bold text-amber-700 mb-1">📈 สุขภาพของฉัน & คาดการณ์น้ำหนักลูก</h3>
+                    <p class="text-xs text-slate-500 mb-3">ติดตามน้ำหนักแม่ตามเกณฑ์เพื่อป้องกันทารกน้ำหนักตัวน้อย (LBW)</p>
+                    
+                    <div class="flex gap-2 mb-4">
+                        <input type="number" id="input-current-weight" value="53.5" step="0.1" class="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-sm" placeholder="น้ำหนักปัจจุบัน (กก.)">
+                        <button onclick="evaluateWeight()" class="bg-amber-500 text-white font-semibold px-4 py-2 rounded-xl text-sm">บันทึกน้ำหนัก</button>
+                    </div>
 
-    function downloadResearchCSV() {
-        const cohort = getFullCohortList();
-        const headers = [
-            'Subject_ID', 'Mother_Name', 'Age_Years', 'GPAL', 'Pre_BMI',
-            'BMI_Category', 'GA_Weeks', 'Weight_Gain_Kg', 'LBW_Risk_Status',
-            'HBM_Score', 'Mindful_Eating_Days', 'Intention_Points'
-        ];
+                    <div id="weight-status-card" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs space-y-1">
+                        <p class="font-bold text-emerald-800 text-sm">✅ น้ำหนักเพิ่มขึ้นตามเกณฑ์มาตรฐาน (+5.5 กก.)</p>
+                        <p class="text-emerald-700">คาดการณ์น้ำหนักทารกในครรภ์: <b>อยู่ในเกณฑ์ปกติ (ลดความเสี่ยง LBW ได้ดีมาก)</b></p>
+                    </div>
+                </div>
+            </div>
 
-        const rows = cohort.map(r => [
-            r.hn,
-            `"${r.name}"`,
-            r.age,
-            r.gpal,
-            r.preBmi,
-            `"${r.bmiCat}"`,
-            r.gaWeeks,
-            r.gain,
-            r.risk,
-            `"${r.hbmScore}"`,
-            r.mealDays,
-            r.points
-        ].join(','));
+            <!-- TAB 4: MamaFact -->
+            <div id="tab-fact" class="tab-content space-y-3">
+                <div class="bg-white p-4 rounded-2xl border border-blue-100 shadow-sm space-y-3">
+                    <h3 class="font-bold text-blue-700">📒 สมุดสุขภาพ & คลังความรู้ฉุกเฉิน</h3>
+                    
+                    <div class="p-3 bg-emerald-50 rounded-xl text-xs">
+                        <p class="font-bold text-emerald-800 mb-1">✅ อาหารแนะนำเพิ่มน้ำหนักลูก</p>
+                        <p class="text-slate-600">ไข่ต้ม, ตับหมู/ไก่, ปลาช่อน/ปลานิล, นมจืด, เต้าหู้, ถั่วเมล็ดแห้ง และผักใบเขียว</p>
+                    </div>
 
-        // UTF-8 BOM so Thai characters open cleanly in Microsoft Excel & SPSS
-        const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
+                    <div class="p-3 bg-rose-50 rounded-xl text-xs">
+                        <p class="font-bold text-rose-800 mb-1">❌ อาหารที่ควรหลีกเลี่ยง</p>
+                        <p class="text-slate-600">อาหารสุกๆ ดิบๆ (ลาบดิบ/ก้อย), ของหมักดอง, ชา กาแฟ น้ำอัดลม และอาหารรสเค็มจัด</p>
+                    </div>
 
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `MAMA_Care_SRH_Research_Dataset_${new Date().toISOString().slice(0, 10)}.csv`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
+                    <div class="p-3 bg-amber-50 rounded-xl text-xs">
+                        <p class="font-bold text-amber-800 mb-1">⚠️ สัญญาณอันตรายที่ต้องรีบมาโรงพยาบาล</p>
+                        <p class="text-slate-600">ลูกดิ้นน้อยกว่า 10 ครั้ง/วัน, มีเลือดออกทางช่องคลอด, ปวดศีรษะรุนแรง ตาพร่ามัว, บวมมากผิดปกติ</p>
+                    </div>
 
-        showToast('ดาวน์โหลดไฟล์ข้อมูลวิจัย .CSV (รองรับ Excel/SPSS) เรียบร้อยแล้ว');
-    }
+                    <a href="tel:044511006" class="block w-full text-center bg-rose-600 text-white font-bold py-3 rounded-xl shadow-md text-sm">
+                        🚨 โทรฉุกเฉิน ห้องคลอด รพ.สุรินทร์ (044-511006)
+                    </a>
+                </div>
+            </div>
 
-    // =========================================================================
-    // 9. TOAST & RESET MODAL HANDLERS
-    // =========================================================================
-    function showToast(message) {
-        const banner = document.getElementById('toastBanner');
-        document.getElementById('toastText').textContent = message;
-        banner.classList.remove('hidden');
-        clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => {
-            banner.classList.add('hidden');
-        }, 3200);
-    }
+        </div>
 
-    function openResetModal() {
-        document.getElementById('resetConfirmModal').classList.remove('hidden');
-    }
+        <!-- แถบเมนูด้านล่างจำลอง Rich Menu 4 ช่อง -->
+        <div class="fixed bottom-0 max-w-md w-full bg-white border-t border-slate-200 grid grid-cols-4 text-center py-2 z-30">
+            <button onclick="switchTab('check')" id="nav-check" class="nav-btn text-pink-600 font-bold flex flex-col items-center text-[11px]">
+                <span class="text-lg">📋</span>MamaCheck
+            </button>
+            <button onclick="switchTab('kin')" id="nav-kin" class="nav-btn text-slate-400 flex flex-col items-center text-[11px]">
+                <span class="text-lg">🥗</span>MamaKin
+            </button>
+            <button onclick="switchTab('grow')" id="nav-grow" class="nav-btn text-slate-400 flex flex-col items-center text-[11px]">
+                <span class="text-lg">📈</span>MamaGrow
+            </button>
+            <button onclick="switchTab('fact')" id="nav-fact" class="nav-btn text-slate-400 flex flex-col items-center text-[11px]">
+                <span class="text-lg">📒</span>MamaFact
+            </button>
+        </div>
+    </div>
 
-    function closeResetModal() {
-        document.getElementById('resetConfirmModal').classList.add('hidden');
-    }
+    <script>
+        // 1. ตรวจสอบ URL Parameter เมื่อเปิดเว็บ (แยกมุมมองคุณแม่ vs พยาบาล และเปิดแท็บอัตโนมัติ)
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const role = urlParams.get('role');
+            const tab = urlParams.get('tab');
 
-    function executeResetData() {
-        localStorage.removeItem(STORAGE_KEY);
-        state = JSON.parse(JSON.stringify(defaultState));
-        saveState();
-        closeResetModal();
-        initAllViews();
-        showToast('รีเซ็ตข้อมูลตัวอย่างทั้งหมดเรียบร้อยแล้ว');
-    }
+            if (role === 'admin') {
+                // แสดงหน้าต่างให้พยาบาลกรอกรหัส PIN
+                document.getElementById('mama-view').classList.add('hidden');
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+            } else {
+                // มุมมองคุณแม่ (ซ่อนระบบ Admin ทั้งหมด)
+                document.getElementById('admin-view').classList.add('hidden');
+                document.getElementById('mama-view').classList.remove('hidden');
+                
+                // ถ้ากดมาจากปุ่ม Rich Menu ที่มี ?tab=... ให้เปิดหน้านั้นทันที
+                if (tab && ['check', 'kin', 'grow', 'fact'].includes(tab)) {
+                    switchTab(tab);
+                }
+            }
+        });
 
-    // =========================================================================
-    // 10. INITIALIZATION ON PAGE LOAD
-    // =========================================================================
-    function initAllViews() {
-        document.getElementById('mealLogDate').value = '2026-12-08';
-        document.getElementById('kickCountBadge').textContent = `${state.kickCount} ครั้ง`;
+        // 2. ตรวจสอบรหัสผ่านพยาบาล (PIN = 2026)
+        function verifyAdminPin() {
+            const pin = document.getElementById('admin-pin-input').value;
+            if (pin === '2026') {
+                document.getElementById('admin-login-modal').classList.add('hidden');
+                document.getElementById('admin-view').classList.remove('hidden');
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
 
-        refreshTopSummaryCard();
-        populateClinicalForm();
-        renderHbmQuestionnaire();
-        syncFoodGroupButtons();
-        renderMealDashboard();
-        renderRecipeCards();
-        renderGrowTab();
-        renderPersonalHealthBook();
-    }
+        function exitToMamaView() {
+            window.location.href = window.location.pathname; // ลบ ?role=admin ออกจาก URL
+        }
 
-    window.addEventListener('DOMContentLoaded', initAllViews);
-</script>
+        // 3. สลับแท็บในหน้าจอคุณแม่
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('text-pink-600', 'font-bold');
+                el.classList.add('text-slate-400');
+            });
+            document.getElementById('tab-' + tabName).classList.add('active');
+            const activeBtn = document.getElementById('nav-' + tabName);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('text-pink-600', 'font-bold');
+        }
 
+        // 4. ฟังก์ชันการทำงานฝั่งคุณแม่
+        let points = 120;
+        function addPoints(pts) {
+            points += pts;
+            document.getElementById('mama-points').innerText = points;
+        }
+
+        function saveMamaProfile() {
+            const name = document.getElementById('input-name').value;
+            const g = document.getElementById('input-g').value;
+            const w = parseFloat(document.getElementById('input-pre-weight').value);
+            const h = parseFloat(document.getElementById('input-height').value) / 100;
+            const bmi = (w / (h * h)).toFixed(1);
+
+            document.getElementById('display-name').innerText = name;
+            document.getElementById('display-g').innerText = g;
+            addPoints(10);
+            alert(`บันทึกข้อมูลเรียบร้อยค่ะ! ค่า BMI ก่อนตั้งครรภ์ของคุณแม่คือ ${bmi}`);
+        }
+
+        function answerBelief(isCorrect) {
+            const fb = document.getElementById('belief-feedback');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.innerHTML = "✅ <b>ถูกต้องค่ะ!</b> การลดอาหารในไตรมาสสุดท้ายจะทำให้ลูกขาดสารอาหารและคลอดออกมาน้ำหนักตัวน้อย (LBW) คุณแม่ควรทานโปรตีนและอาหารให้ครบ 5 หมู่ค่ะ (+20 แต้ม)";
+                addPoints(20);
+            } else {
+                fb.innerHTML = "💡 <b>เป็นความเชื่อที่ไม่ถูกต้องค่ะ</b> ไตรมาสสุดท้ายเป็นช่วงที่ลูกกำลังเร่งสร้างกล้ามเนื้อและเพิ่มน้ำหนัก หากคุณแม่อดอาหารจะเสี่ยงภาวะทารกน้ำหนักตัวน้อย (< 2,500 กรัม) ค่ะ";
+            }
+        }
+
+        function evaluateNutrition() {
+            const checkedCount = document.querySelectorAll('.food-check:checked').length;
+            const res = document.getElementById('nutrition-result');
+            res.classList.remove('hidden');
+            addPoints(15);
+            if (checkedCount >= 4) {
+                res.innerHTML = `🌟 <b>ยอดเยี่ยมมากค่ะ!</b> วันนี้คุณแม่ทานครบ ${checkedCount}/5 หมู่ ลูกน้อยได้รับสารอาหารเพียงพอต่อการเจริญเติบโตแน่นอนค่ะ`;
+            } else {
+                res.innerHTML = `🥗 วันนี้ทานได้ ${checkedCount}/5 หมู่ มื้อถัดไปแนะนำเพิ่ม <b>ไข่ต้ม 1 ฟอง หรือ นมจืด 1 แก้ว</b> เพื่อเสริมโปรตีนให้ลูกน้อยนะคะ`;
+            }
+        }
+
+        function evaluateWeight() {
+            const preW = parseFloat(document.getElementById('input-pre-weight').value);
+            const curW = parseFloat(document.getElementById('input-current-weight').value);
+            const diff = (curW - preW).toFixed(1);
+            const card = document.getElementById('weight-status-card');
+            addPoints(15);
+
+            if (diff < 4.5) {
+                card.className = "p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs space-y-1";
+                card.innerHTML = `<p class="font-bold text-rose-800 text-sm">⚠️ น้ำหนักเพิ่มขึ้นน้อยกว่าเกณฑ์ (+${diff} กก.)</p>
+                <p class="text-rose-700">มีโอกาสเสี่ยงทารกน้ำหนักตัวน้อย (LBW) แนะนำเพิ่มมื้อว่างที่มีโปรตีนสูง เช่น นมจืด ไข่ต้ม กล้วยน้ำว้า และมาพบแพทย์ตามนัดนะคะ</p>`;
+            } else {
+                card.className = "p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs space-y-1";
+                card.innerHTML = `<p class="font-bold text-emerald-800 text-sm">✅ น้ำหนักเพิ่มขึ้นตามเกณฑ์มาตรฐาน (+${diff} กก.)</p>
+                <p class="text-emerald-700">คาดการณ์น้ำหนักทารกในครรภ์: <b>อยู่ในเกณฑ์ปกติ (ลดความเสี่ยง LBW ได้ดีมาก)</b></p>`;
+            }
+        }
+
+        // 5. Export ข้อมูลวิจัยเป็นไฟล์ CSV
+        function exportResearchCSV() {
+            const csvContent = "\uFEFFHN,ชื่อ-นามสกุล,อายุครรภ์(สัปดาห์),BMIก่อนท้อง,น้ำหนักเพิ่ม(กก.),คะแนนความเชื่อ(%),สถานะLBW\n"
+                + "HN-69012,คุณศิริพร ใจดี,28.4,17.8,4.2,75,เสี่ยงLBWสูง\n"
+                + "HN-69015,คุณกนกวรรณ รักษ์ไทย,32.1,21.4,9.5,95,ปกติ\n";
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "MAMA_Care_SRH_Research_Data.csv";
+            link.click();
+        }
+    </script>
 </body>
 </html>
